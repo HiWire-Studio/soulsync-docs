@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-reference/consistency" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">How SoulSync keeps player data consistent | SoulSync</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://soulsync.hiwire-studio.com/docs/reference/consistency/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="How SoulSync keeps player data consistent | SoulSync"><meta data-rh="true" name="description" content="Understand which server holds a player&#x27;s shared data, import maintenance, local data, and the limits of SoulSync’s protection."><meta data-rh="true" property="og:description" content="Understand which server holds a player&#x27;s shared data, import maintenance, local data, and the limits of SoulSync’s protection."><link data-rh="true" rel="icon" href="/docs/img/soulsync.svg"><link data-rh="true" rel="canonical" href="https://soulsync.hiwire-studio.com/docs/reference/consistency/"><link data-rh="true" rel="alternate" href="https://soulsync.hiwire-studio.com/docs/reference/consistency/" hreflang="en"><link data-rh="true" rel="alternate" href="https://soulsync.hiwire-studio.com/docs/reference/consistency/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"How SoulSync keeps player data consistent","item":"https://soulsync.hiwire-studio.com/docs/reference/consistency"}]}</script><link rel="stylesheet" href="/docs/assets/css/styles.943a1984.css">
+<script src="/docs/assets/js/runtime~main.92400a4c.js" defer="defer"></script>
+<script src="/docs/assets/js/main.d9a082b3.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/docs/img/soulsync.svg"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/docs/"><div class="navbar__logo"><img src="/docs/img/soulsync.svg" alt="" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/docs/img/soulsync.svg" alt="" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">SoulSync</b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/docs/getting-started/installation/">Get started</a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/docs/guides/initial-import/">Import player data</a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/docs/reference/commands/">Commands</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/docs/"><span class="linkLabel_WmDU">SoulSync documentation</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="true" href="/docs/getting-started/how-it-works/"><span class="categoryLinkLabel_W154">Get started</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/getting-started/how-it-works/"><span class="linkLabel_WmDU">How SoulSync works</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/getting-started/installation/"><span class="linkLabel_WmDU">Install SoulSync</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/getting-started/license/"><span class="linkLabel_WmDU">Your license</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/getting-started/shared-and-local-data/"><span class="linkLabel_WmDU">Shared and local player data</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/getting-started/comparison/"><span class="linkLabel_WmDU">Compare SoulSync</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="true" href="/docs/guides/initial-import/"><span class="categoryLinkLabel_W154">Guides</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/guides/initial-import/"><span class="linkLabel_WmDU">Import existing Hytale players</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/guides/import-recovery/"><span class="linkLabel_WmDU">When an import stops</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/guides/server-changes/"><span class="linkLabel_WmDU">Add, move, rename or remove a server</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/guides/reset-player-data/"><span class="linkLabel_WmDU">Reset all player data</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/guides/moving-between-backends/"><span class="linkLabel_WmDU">Move between storage backends</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/guides/changing-the-split/"><span class="linkLabel_WmDU">Change the shared/local split</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/guides/troubleshooting/"><span class="linkLabel_WmDU">Troubleshooting</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/docs/reference/configuration/"><span class="categoryLinkLabel_W154">Reference</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/reference/configuration/"><span class="linkLabel_WmDU">Configuration</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/reference/commands/"><span class="linkLabel_WmDU">Commands</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/reference/offline-tool/"><span class="linkLabel_WmDU">The offline tool</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/reference/snapshots-and-backups/"><span class="linkLabel_WmDU">Snapshots and backups</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/docs/reference/consistency/"><span class="linkLabel_WmDU">How SoulSync keeps player data consistent</span></a></li></ul></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/docs/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Reference</span></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">How SoulSync keeps player data consistent</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>How SoulSync keeps player data consistent</h1></header><p>SoulSync lets only one server at a time hold a player&#x27;s shared data. Shared data is the
+inventory, stats and mod data, the part that is the same on every server in the server group.
+This page calls this <strong>holding the player</strong>. The server a player is on holds their shared data. A
+server that no longer holds the player cannot overwrite the newer saves of the next server.</p>
+<p>This page applies to a server group. Every server in it must use the same SoulSync version, the
+same database and the same split (the list of local fields).</p>
+<p><strong>Things to watch</strong></p>
+<ul>
+<li class="">Run the same SoulSync version on every server in the server group. A server whose SoulSync
+release cannot use the stored player data does not start. That check covers only the format of
+the stored data, not every other difference between releases. See
+<a class="" href="/docs/getting-started/installation/#update-soulsync">Update SoulSync</a>.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="one-owner-for-shared-data">One server holds a player&#x27;s shared data<a href="#one-owner-for-shared-data" class="hash-link" aria-label="Direct link to One server holds a player&#x27;s shared data" title="Direct link to One server holds a player&#x27;s shared data" translate="no">​</a></h2>
+<p>Take a shared backend that lets only one server at a time hold a player across the server group.
+With it, only the server that holds the player can read or update their current shared data
+through SoulSync in that database. A joining server first takes hold of the player. Then it loads
+the latest successful save of the shared data. The shared backend checks the hold on every read
+and update. So a server that held the player before cannot reload the current shared data. It
+also cannot overwrite the saves of the server that holds the player now.</p>
+<p>This protects against item duplication from two servers that save the same shared inventory
+during a handover. It does not make every duplication glitch impossible. Bugs in gameplay or in
+other plugins, recovery from older backups and the rollback after a server crash are outside this
+guarantee. See <a href="#duplication" class="">Item duplication</a>.</p>
+<p>A transfer can wait until the previous server has finished saving and has let go of the player.</p>
+<p>A healthy server keeps holding its players for as long as they are connected. Only a server that
+crashed or lost the database lets go of them, after <code>session.expirationSeconds</code>. That is also why
+a short database outage does not end the server&#x27;s hold on players who are already online. See
+<a href="#a-database-outage-and-recovery" class="">A database outage and recovery</a>.</p>
+<p><strong>Things to watch</strong></p>
+<ul>
+<li class="">A server that no longer holds a player can still have an earlier copy in memory. SoulSync
+rejects its further reads and updates of the current shared data.</li>
+<li class="">After a crash, a join can have to wait until the crashed server&#x27;s hold on the player expires.
+Database failures can delay or prevent a join. The configured retry timeout is not a maximum
+for all database calls.</li>
+<li class="">YAML and SQLite are single-server choices. Their checks of which server holds a player apply
+within that one server only. Do not share their files between running servers. That does not
+create a supported server group. See <a class="" href="/docs/reference/configuration/">Configuration</a> for storage prerequisites and the
+<code>session.*</code> settings.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="a-player-moves-between-servers">A player moves between servers<a href="#a-player-moves-between-servers" class="hash-link" aria-label="Direct link to A player moves between servers" title="Direct link to A player moves between servers" translate="no">​</a></h2>
+<p>This example follows one player from <code>survival-1</code> to <code>survival-2</code>. The shared backend lets only
+one server at a time hold the player. Read the diagram from top to bottom. Your transfer plugin
+moves the player. SoulSync controls access to their shared data.</p>
+<!-- -->
+<p>Each server must take hold of the player and load the latest saved shared data before the player
+can play there. Only the server that holds the player can read and
+update their shared data through SoulSync. The wait for the hold stops two servers from saving
+competing inventories. The previous server&#x27;s late save is rejected, so it cannot bring an older
+inventory back.</p>
+<p>The diagram shows a successful handover. The player reaches the new server while the old server
+is still finishing its save. If the old server finishes saving and lets go of the player first,
+the new server can take hold of the player without that wait. Your transfer plugin decides how
+transfers are started and when the connections happen. The arrows describe what the player does,
+not a specific transfer command or network protocol. Local data (each server&#x27;s own data, by
+default world and position) and import maintenance are separate from this transfer sequence.</p>
+<p>If the previous server crashes, the new server must wait until the crashed server&#x27;s hold on the
+player expires. It can then load only the last successful save.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="import-maintenance">Import maintenance<a href="#import-maintenance" class="hash-link" aria-label="Direct link to Import maintenance" title="Direct link to Import maintenance" translate="no">​</a></h2>
+<p>An initial import blocks ordinary writes of shared data. A server that held a player before the
+import cannot save over the imported data. The source server (the server that runs the import)
+disconnects its players. Then it reads the source files. If it uses default Hytale storage, it
+first waits until their final saves to disk have succeeded.</p>
+<p>The other SoulSync servers check the storage regularly. When they detect maintenance, they
+disconnect their own players. The import does not wait until every server in the server group has
+disconnected its players before it copies. A server also detects an import that finished between
+two of its checks. So a disconnect for maintenance shortly after the import has completed is
+expected.</p>
+<p>This sequence shows a fast import that finishes before another server checks the storage. Both
+servers already use SoulSync player storage, and the backend supports initial import. The player
+shown is still connected to <code>survival-2</code> when the import starts.</p>
+<!-- -->
+<p>The checks normally run about every five seconds. New joins require a current storage check. A
+server that cannot check for maintenance stays closed to players. The server processes keep
+running during maintenance.</p>
+<p>Before you let players back in, use the <a class="" href="/docs/guides/initial-import/">initial import guide</a> to
+confirm that the import has completed.</p>
+<p><strong>Things to watch</strong></p>
+<ul>
+<li class="">The write protection starts first, and the disconnect can come later. Keep normal access
+restricted until you have checked that the import completed and checked the imported data. Do
+this even when a server is ready to accept joins.</li>
+<li class="">The five seconds are not a maximum time until all players are disconnected or allowed back in.
+How fast storage answers and how fast earlier operations finish also matter.</li>
+<li class=""><code>soulsync import status</code> can also show <code>Import state is open</code> after an abort. It does not prove
+that data was imported successfully.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-players-notice">What players notice, with the default timings<a href="#what-players-notice" class="hash-link" aria-label="Direct link to What players notice, with the default timings" title="Direct link to What players notice, with the default timings" translate="no">​</a></h2>
+<table><thead><tr><th>Event</th><th>What players notice</th></tr></thead><tbody><tr><td>A server crashes</td><td>Its players lose what they did since their last successful save. Hytale saves online players about every 10 seconds. The crashed server&#x27;s hold on them expires after <code>session.expirationSeconds</code> (35 seconds). A join on another server waits for up to <code>session.acquireTimeoutSeconds</code> (40 seconds). It usually gets in once the hold has expired. If it does not, the player sees the &quot;still in use&quot; message and can try again.</td></tr><tr><td>A player&#x27;s connection drops and they join another server</td><td>The new server announces the join. When the old server receives the announcement, it waits <code>mesh.kickDelaySeconds</code> (2 seconds). Then it checks the player&#x27;s connection again and removes the dead connection with its normal final save. The join waits for that and usually gets in within <code>session.acquireTimeoutSeconds</code>.</td></tr><tr><td>The database is unreachable for a short time</td><td>Players already online keep playing. New joins are refused until the database answers again. A join can start in the first seconds, before the server has noticed the outage. That join waits until the server&#x27;s read of the database fails. Then it is refused with the same message. Players already on the server are not held up by this. For a failed save, SoulSync tries to keep a rescue copy on the server. The next successful autosave stores the player&#x27;s current state.</td></tr><tr><td>The database is unreachable for longer than the server&#x27;s hold on a player</td><td>A player&#x27;s hold runs out 35 seconds after the server last renewed it. Then that player is disconnected once, with a message and a reference. Their final save cannot go through, so SoulSync tries to keep it as a copy. With a database that supports it, the copy becomes their latest save once the database answers. That needs two things: no server took them since, and their saved data did not change. Otherwise they get their last successful save. See <a href="#when-a-final-save-fails" class="">When a final save fails</a>.</td></tr></tbody></table>
+<p>The details follow below.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="a-database-outage-and-recovery">A database outage and recovery<a href="#a-database-outage-and-recovery" class="hash-link" aria-label="Direct link to A database outage and recovery" title="Direct link to A database outage and recovery" translate="no">​</a></h2>
+<p>A short database outage does not have to disconnect players who are online. Players already
+online keep playing until <code>session.expirationSeconds</code> have passed since the server last renewed
+its hold on them. The server renews its hold every <code>session.renewalIntervalSeconds</code>. So with the
+defaults, an outage of up to about 20 seconds disconnects nobody. A longer outage can disconnect
+players. New joins are refused until the database answers again, because the server cannot
+confirm the state of the storage. The data that failed saves were trying to store is kept as
+<a class="" href="/docs/reference/snapshots-and-backups/#rescue-snapshots">rescue captures</a>.</p>
+<!-- -->
+<p>What you see and what to expect:</p>
+<ul>
+<li class="">A failed save keeps its shared data under <code>rescue/&lt;player&gt;/</code>. Once storage answers, the retained
+captures are uploaded as <code>RESCUE</code> snapshots. A copy of an autosave never becomes the current
+data. A copy of a final save can, see <a href="#when-a-final-save-fails" class="">When a final save fails</a>.</li>
+<li class="">After a failed autosave, the player is saved again at a following autosave, until a save
+succeeds. This happens whether or not they changed anything. Once storage answers, that save
+stores their current state.</li>
+<li class="">New joins are refused with the message that storage is unavailable, never with a message about
+an import or maintenance. Players already online are not kicked because a read failed.</li>
+<li class="">If the outage lasts longer than a player&#x27;s hold, the server no longer holds that player. They
+are disconnected once with the configured <code>SessionLost</code> message and a support reference. The
+server attempts the final save. If storage rejects it, that save is captured separately.
+With a database that supports it, the copy becomes their latest save once the database answers.
+That needs two things: no server took them since, and their saved data did not change. Otherwise
+they get the last successful save. See
+<a href="#when-a-final-save-fails" class="">When a final save fails</a>.
+Players whose hold did not run out are not
+disconnected. The disconnect can also come a few seconds after the database is back, when the
+server next tries to renew its hold.</li>
+</ul>
+<p>These lines in the log during a short outage are all expected:</p>
+<ul>
+<li class=""><code>New joins are refused. SoulSync cannot reach the player database. Please reconnect in a moment.</code>
+It appears once on each server that notices the outage.</li>
+<li class=""><code>Join refused</code>, once for every join that a server turns away.</li>
+<li class=""><code>Storage task failing</code>, once per storage task when its failures begin, for example
+<code>task=session-renewal</code> and <code>task=gate-poll</code>. This covers failed renewals and failed maintenance
+checks. A failure that repeats is counted, not logged again. A task can log this line a second
+time if the kind of failure changes during the outage, for example from a timeout to a refused
+connection.</li>
+<li class=""><code>Player autosave failed</code> with <code>failure.class=connectivity</code> and a Java stack trace.</li>
+<li class=""><code>Rescue capture retained</code>, once for each kept save.</li>
+<li class=""><code>Final save attempt 1 of 3 failed (connectivity); trying again in 2 s</code>, when a player leaves
+during the outage.</li>
+<li class="">Once the database answers: <code>Storage task recovered</code> once for each failing task,
+<code>Rescue capture uploaded</code>, and <code>New joins are admitted again</code>.</li>
+<li class=""><code>Storage task stopped while failing</code> instead of <code>Storage task recovered</code>, for a task that ran out
+of work during the outage. An example is <code>task=session-renewal</code> on a server whose last player was
+disconnected. The <code>reason=</code> says why.</li>
+<li class=""><code>Recovered the player&#x27;s data from a rescue capture</code>, for a player whose final save failed and
+who has not joined anywhere since.</li>
+<li class=""><code>Could not expire rescue captures; trying again at the next interval</code>, if the outage happens
+while SoulSync removes old rescue snapshots. This removal runs one minute after the server
+starts and then once a day. After this warning it runs again a day later.</li>
+</ul>
+<p>For a player who left during the outage, the log can show more lines. They are expected too:</p>
+<ul>
+<li class=""><code>Session lost … session.cause=lease-elapsed</code>, when the server&#x27;s hold on the player runs out
+before the database is back. Nobody is disconnected.</li>
+<li class="">The warning <code>No successful final save before disconnect grace expired, releasing ownership</code>. No
+final save succeeded in time, so the server lets go of the player. Then the hold in the database
+simply expires, and the <code>Session lost</code> line does not appear.</li>
+<li class="">The warning <code>Releasing player session failed; the hold on the player ends when it expires</code> with
+<code>failure.class=connectivity</code>. It follows the previous warning when the database still cannot be
+reached. The database ends the hold when it expires, and nothing needs to be done.</li>
+</ul>
+<p>See <a class="" href="/docs/guides/troubleshooting/#player-required-failed">Player required failed</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="join-notifications">Join notifications<a href="#join-notifications" class="hash-link" aria-label="Direct link to Join notifications" title="Direct link to Join notifications" translate="no">​</a></h2>
+<p>Join notifications solve a frustrating reconnect failure: <strong>the player joins another server, but
+that new connection times out while it waits for the old server to let go of the player</strong>. The
+old server may not have noticed that the player’s previous connection dropped. So it still thinks
+that they are connected, and it still holds the player.</p>
+<p>SoulSync tells the old server that the player is joining elsewhere. This starts the cleanup
+without waiting until the old server detects the dead connection by itself. It removes the
+unnecessary wait that can cause the second timeout. A normal transfer usually ends the old
+connection by itself.</p>
+<p>The new server announces the join through the backend&#x27;s notifications or through Redis, whichever
+you configured. After <code>mesh.kickDelaySeconds</code>, the old server checks two things:</p>
+<ul>
+<li class="">whether the same connection of the player is still there</li>
+<li class="">whether that connection has not already started disconnecting</li>
+</ul>
+<p>If both are true, the old server disconnects that old connection. It uses the normal process: a
+final save, and then it lets go of the player. If the player has already left, the old server
+does not interfere with that cleanup.</p>
+<p>This also applies to a live connection. Take a player who is still playing on the old server, for
+example with a second client. The old server disconnects them with the <code>JoinElsewhere</code> message.
+That message shows the game&#x27;s own &quot;already logged in&quot; text, unless you
+<a class="" href="/docs/reference/configuration/#customise-player-messages">customise it</a>.</p>
+<p>This example assumes that <code>survival-2</code> is still running and can save to shared storage. The
+player has already joined it, and it holds the player when the connection drops:</p>
+<!-- -->
+<p>This solves timeouts that happen because the old server did not notice that the player left. It
+does not guarantee that every reconnect succeeds. The notification does not make the new server
+hold the player, and it does not skip the final save. A slow or failed save can still delay the
+new connection. If announcements are disabled, delayed or lost, the new server still waits until
+the old server lets go of the player. The join can then time out. A running old server keeps
+holding the player for as long as it thinks the player is connected. So
+<code>session.expirationSeconds</code> is no deadline in this case.</p>
+<p>If the old server itself crashed, it cannot act on a notification. The new server must instead
+wait until the crashed server&#x27;s hold on the player expires, because the crashed server no longer
+renews it. The new server can load only the last successful save. Neither the notification nor
+the configured delay guarantees a maximum reconnect time.</p>
+<p>Choose a notification transport that your backend supports. See
+<a class="" href="/docs/reference/configuration/#join-messages-and-redis">Join notifications and Redis</a>. If the player still cannot
+join, follow <a class="" href="/docs/guides/troubleshooting/#a-join-waits-for-another-server">A join waits for another server</a>.</p>
+<p>A server handles only one pending login attempt per player at a time. A second login for the same
+player can start while the first is still waiting. The server then refuses the newer one at once,
+with the <code>JoinPending</code> message and the reference of the existing attempt. The existing attempt
+continues unchanged.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="shared-and-local-data-are-separate">Shared and local data are separate<a href="#shared-and-local-data-are-separate" class="hash-link" aria-label="Direct link to Shared and local data are separate" title="Direct link to Shared and local data are separate" translate="no">​</a></h2>
+<p>Shared data lives in the selected backend. Each server keeps its local fields in its own local
+store. By default this is <code>mods/HiWire_SoulSync/local/</code>, relative to that server’s working
+directory. By default, the local fields are the world and position data (local data). Those fields
+do not travel between servers. A server that has no local data for the player uses its
+fresh-spawn behavior.</p>
+<p>With the default split, the same shared inventory is combined with each server&#x27;s own world and
+position data. The diagram shows two separate loads of the same player, one on each server. Each
+load happens after that server has taken hold of the player. The two never use the player&#x27;s data
+at the same time:</p>
+<!-- -->
+<p>If the new server has no local data for this player, it uses its fresh-spawn behavior together
+with the shared inventory. To keep both parts, back up the shared backend and the local data of
+each server.</p>
+<p>SoulSync writes the local data after the shared data. These are two separate writes to different
+storage locations, not one save that succeeds or fails as a whole. See
+<a class="" href="/docs/reference/configuration/#where-local-data-is-stored">Where local data is stored</a>.</p>
+<p><strong>Things to watch</strong></p>
+<ul>
+<li class="">A database backup alone keeps the local position data only when the local store is the selected
+shared PostgreSQL, MySQL, MariaDB, or MongoDB database. Local data in files or SQLite needs its
+own copy, together with <code>local-storage.json</code>. See
+<a class="" href="/docs/getting-started/shared-and-local-data/">Shared and local player data</a>
+and <a class="" href="/docs/reference/snapshots-and-backups/#back-up-the-complete-setup">Snapshots and backups</a>.</li>
+<li class="">Shared and local data use the storage resources of the same server. So heavy local work can
+still delay saves and transfers.</li>
+<li class="">While the database is slow, a later autosave replaces an earlier one that is still waiting, so
+nothing piles up. The first save after the stall carries the newest state.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="when-a-save-fails">When a save fails<a href="#when-a-save-fails" class="hash-link" aria-label="Direct link to When a save fails" title="Direct link to When a save fails" translate="no">​</a></h2>
+<p>SoulSync tries to keep a failed save as evidence. It tries to keep the shared data that it was
+trying to store on that server&#x27;s disk. Once storage answers again, it tries to add this copy, the
+capture, to the player&#x27;s history as a snapshot marked <code>RESCUE</code>. Such a snapshot is not the
+player&#x27;s current data. It records what a server could not save, and when. See
+<a class="" href="/docs/reference/snapshots-and-backups/#rescue-snapshots">Snapshots and backups</a>.</p>
+<p>The local write can fail after a successful shared save. SoulSync then tries to keep a separate
+capture under <code>rescue/&lt;player&gt;/local/</code>, on the same server disk. This capture is never uploaded.
+Keep the two capture locations apart, because their retention and their upload behavior differ:</p>
+<!-- -->
+<p>While a player stays online, a failed save mostly costs nothing. When an autosave fails, SoulSync
+asks Hytale to save the player again at a following autosave, even if they changed nothing since.
+Hytale autosaves every ten seconds. Once storage answers, the first of these saves that succeeds
+stores their current state. This normally happens within a few autosaves. The capture matters
+only if the player leaves or the server stops before storage recovers.</p>
+<p><strong>Things to watch</strong></p>
+<ul>
+<li class="">A shared save that reports failure may still have reached the database.</li>
+<li class="">The retention log records whether the evidence was kept.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="when-a-final-save-fails">When a final save fails<a href="#when-a-final-save-fails" class="hash-link" aria-label="Direct link to When a final save fails" title="Direct link to When a final save fails" translate="no">​</a></h3>
+<p>The final save is the save when a player leaves a server, or when the server stops while they are
+online. It is the one save that no later autosave can repair. So SoulSync treats it in two extra
+ways.</p>
+<p><strong>It tries the final save again.</strong> If the database does not answer, SoulSync makes up to three
+attempts within about 20 seconds. It waits 2 seconds before the second attempt and 5 seconds before
+the third. It tries again only for failures that can pass, such as a database that cannot be
+reached or a lock that timed out. A server that is stopping tries only as long as its stop allows
+(<code>storage.executor.shutdownSeconds</code>). Before each further attempt, the log says which attempt
+failed and how long SoulSync waits:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">Final save attempt 1 of 3 failed (connectivity); trying again in 2 s</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">Final save attempt 2 of 3 failed (connectivity); trying again in 5 s</span><br></div></code></pre></div></div>
+<p>SoulSync stops trying once the server no longer holds the player, for example when its hold ran
+out during the outage. The log then shows fewer attempts.</p>
+<p>An attempt that failed can still have reached the database. When the last attempt fails, SoulSync
+reads the player&#x27;s data once more to check. If the save is there, the log says:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">Final save found committed after a failed attempt; the player&#x27;s data is saved</span><br></div></code></pre></div></div>
+<p><strong>It can make the kept copy the latest save.</strong> If every attempt failed, SoulSync keeps the copy as
+usual. Once the database answers, it checks whether the copy is still the newest state of the
+player. That is the case when both of these are true:</p>
+<ul>
+<li class="">No server has taken hold of the player since the failed final save. This server counts too.</li>
+<li class="">The player&#x27;s latest save is still the one this server knew.</li>
+</ul>
+<p>Then SoulSync makes the copy the player&#x27;s latest save. The player continues exactly where they
+left. The log says <code>Recovered the player&#x27;s data from a rescue capture</code>. <code>/soulsync history</code> shows
+the new latest save with the cause <code>RECOVERED</code>.</p>
+<p>SoulSync makes this check in two places:</p>
+<ul>
+<li class="">In its regular rescue cycle (<code>rescue.upload.intervalSeconds</code>, 60 seconds), and once more as soon
+as the database works again.</li>
+<li class="">When the player joins the same server again, before that server loads them.</li>
+</ul>
+<p>If the player joins another server first, that server loads the last save that got through. The
+copy then cannot become the latest save, because it would undo what happened since. SoulSync adds
+it to the history as a <code>RESCUE</code> snapshot and logs <code>Rescue capture kept for a manual restore</code>. The
+line ends with the reason SoulSync found when it checked. It is <code>held-by-other</code> if another server
+still held the player then. Otherwise it is <code>acquired-since</code>. You can still restore the copy by
+hand, see
+<a class="" href="/docs/reference/snapshots-and-backups/#rescue-holds-the-latest-data">When a rescue snapshot holds the latest data</a>.</p>
+<p>The copy also holds the player&#x27;s local data, such as their position. When SoulSync makes the copy
+the latest save, it writes that local data back too. It does this only if nothing on this server
+used the player&#x27;s local data since. The log then says
+<code>Wrote the player&#x27;s local data back from a rescue capture</code>.</p>
+<p><strong>A failed local write after the final save.</strong> The final save can succeed while the following
+write of local data fails. SoulSync keeps the local data under <code>rescue/&lt;player&gt;/local/</code>. It writes
+it back by itself, when the player next joins this server or in the rescue cycle. It does this only
+if nothing on this server read or wrote that player&#x27;s local data since. The log then says
+<code>Wrote the player&#x27;s local data back from a local rescue capture</code>. Otherwise the copy stays for a
+manual restore, and the log says <code>Local rescue capture kept for a manual restore</code> with the reason.</p>
+<p>Copies of autosaves, of later saves and of plugin changes never become the current data by
+themselves. Neither does a copy that an operator change has made outdated. The reasons are listed
+in <a class="" href="/docs/guides/troubleshooting/#kept-for-a-manual-restore">Troubleshooting</a>.</p>
+<p><strong>Things to watch</strong></p>
+<ul>
+<li class="">Only a backend that supports it can make a kept copy the latest save. The server-group database
+backends support it: PostgreSQL, MySQL, MariaDB and MongoDB. Single-server file and SQLite
+backends add the copy to the history only. The write-back of local data
+after a failed local write works with every backend.</li>
+<li class="">With <code>rescue.upload.intervalSeconds: 0</code> there is no rescue cycle. The check then runs only when
+the player joins the same server again.</li>
+<li class=""><code>/soulsync reset-local</code>, <code>/soulsync import extract-local</code> and every <code>soulsync-tool</code> change of a
+server&#x27;s local data turn off the write-back of local data for every copy that server kept before.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="other-plugins">Other plugins that change a player&#x27;s data<a href="#other-plugins" class="hash-link" aria-label="Direct link to Other plugins that change a player&#x27;s data" title="Direct link to Other plugins that change a player&#x27;s data" translate="no">​</a></h2>
+<p>Some plugins change a player&#x27;s saved data while the player is offline, through Hytale&#x27;s player
+storage (<code>PlayerStorage.update</code>). On a server with SoulSync:</p>
+<ul>
+<li class=""><strong>The player is offline on every server of the server group.</strong> SoulSync holds the player for the
+moment of the change and stores the result as a new save. <a class="" href="/docs/reference/commands/#soulsync-history"><code>/soulsync history</code></a>
+shows it as <code>MANUAL</code>. Then SoulSync lets go of the player again. The change is in the shared
+data that every server loads, and in this server&#x27;s local data.</li>
+<li class=""><strong>Another server of the server group holds the player,</strong> usually because they are online there.
+The change is refused at once and nothing is written. The plugin sees the change fail. It can
+try again once the player has left.</li>
+<li class=""><strong>The player is online on this server.</strong> The call completes normally and stores the change.
+But the next autosave overwrites it with what the player has in the world, so the change is
+lost. Check whether the player is online first, and change the player in the world instead.</li>
+<li class=""><strong>The player has no shared data,</strong> because they never joined or were removed. The change starts
+from an empty player, as with default Hytale storage, and the call completes normally. If this
+server still has local data (positions) for the player, the change starts from that instead. A
+removal clears the local data only on the server that ran it. SoulSync stores the result as the
+player&#x27;s first save (<code>MANUAL</code>). From then on <code>PlayerStorage.getPlayers</code> lists the player, and
+their next join loads that save.</li>
+<li class=""><strong><code>PlayerStorage.remove</code></strong> follows the same rules as a change. It works for a player who is
+offline on every server. It is refused while another server holds the player.</li>
+<li class=""><strong><code>PlayerStorage.getPlayers</code></strong> lists the players with shared data in the selected storage backend.</li>
+<li class=""><strong><code>PlayerStorage.load</code> is not a way to read a player.</strong> Loading makes this server hold the
+player, so SoulSync refuses it outside a join. SoulSync offers no read-only access through
+Hytale&#x27;s player storage.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="hytale-version-checks">Hytale compatibility<a href="#hytale-version-checks" class="hash-link" aria-label="Direct link to Hytale compatibility" title="Direct link to Hytale compatibility" translate="no">​</a></h2>
+<p>SoulSync checks at every start whether the running Hytale server provides the login and storage
+interfaces SoulSync relies on. It also runs a quick serialization check to verify that player
+data round-trips without losing unknown mod components.</p>
+<p>If a Hytale update changes any of these required interfaces or breaks that check, SoulSync fails
+closed to protect your player data:</p>
+<ul>
+<li class="">
+<p>Storage does not start, and no player data is read or written.</p>
+</li>
+<li class="">
+<p>Every join is refused, and players see this message:</p>
+<p><em>&quot;This server&#x27;s Hytale version is incompatible with SoulSync.&quot;</em></p>
+</li>
+<li class="">
+<p>The server log writes a <code>SEVERE</code> line naming what failed.</p>
+</li>
+<li class="">
+<p><code>/soulsync status</code> shows <code>Hytale version: … - incompatible, joins refused: …</code>.</p>
+</li>
+<li class="">
+<p><code>/soulsync check</code> reports a blocking error for <code>host.joinAdmission</code>.</p>
+</li>
+<li class="">
+<p>Mutating commands of the <a class="" href="/docs/reference/offline-tool/">offline tool</a> also check Hytale&#x27;s storage interfaces
+and refuse to run on an incompatible server jar.</p>
+</li>
+</ul>
+<p>Optional Hytale features (such as client language detection or admin notices) degrade on their own
+if missing and do not stop startup or joins.</p>
+<p>See <a class="" href="/docs/guides/troubleshooting/#hytale-version-incompatible">Troubleshooting</a> when a Hytale
+version is reported as incompatible.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="duplication">Item duplication: what SoulSync prevents and what it does not<a href="#duplication" class="hash-link" aria-label="Direct link to Item duplication: what SoulSync prevents and what it does not" title="Direct link to Item duplication: what SoulSync prevents and what it does not" translate="no">​</a></h2>
+<p>Hytale saves a player separately from the world. The player&#x27;s save holds their inventory and
+everything else about them. The world is the chunks, with the blocks, chests and dropped items in
+them. SoulSync takes over the player&#x27;s save and shares it across the server group. The world
+stays with Hytale, and each server keeps its own.</p>
+<p><strong>SoulSync prevents duplication that comes from two servers or from an old save.</strong></p>
+<ul>
+<li class="">Two servers cannot hold the same player at the same time. A player who joins a second server
+waits there until the first server has written its final save.</li>
+<li class="">The joining server always loads the latest save. It never starts from an older state that still
+exists somewhere else.</li>
+<li class="">A server that no longer holds the player cannot save over the newer data. Its late save is
+refused.</li>
+</ul>
+<p>So switching servers, reconnecting quickly or logging in with a second client does not copy items.</p>
+<p><strong>SoulSync does not prevent the rollback after a server crash.</strong> When a server crashes, the
+latest save of each of its players is the last one that got through before the crash. Hytale
+autosaves online players about every 10 seconds. The world is saved on its own schedule. Suppose
+a player drops an item or puts it in a chest, and the server crashes before the player&#x27;s next
+save. The world can already contain the item, while the player&#x27;s latest save still has it too.
+The player then comes back, on the restarted server or on another server in the server group.
+They get their inventory from before the drop. The item then exists twice.</p>
+<p>The same can happen when a server cannot write a player&#x27;s final save, for example during a
+database outage. SoulSync tries the final save again for about 20 seconds and keeps a copy if it
+still fails. Once the database answers, it makes that copy the latest save if no server has taken
+the player since. Then nothing is rolled back. If the player joins another server first, that
+server loads the last save that got through. The copy is then kept for a manual restore. See
+<a href="#when-a-final-save-fails" class="">When a final save fails</a>.</p>
+<p>This also applies when the player had already left for another server when the crash happened.
+That server waits until the crashed server&#x27;s hold on the player runs out. Then it loads the last
+save that got through. It cannot load a newer state, because none was stored.</p>
+<p>This is the same with default Hytale storage on a single server. SoulSync does not make it more
+likely, but it cannot rule it out. That would need the player and the world to be saved together,
+and SoulSync stores only the player. A stable server is the best protection.
+<a class="" href="/docs/reference/commands/#soulsync-history"><code>/soulsync history</code></a> shows which saves of a player got through
+before a crash.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-this-protection-does-not-cover">What this protection does not cover<a href="#what-this-protection-does-not-cover" class="hash-link" aria-label="Direct link to What this protection does not cover" title="Direct link to What this protection does not cover" translate="no">​</a></h2>
+<p>A crash can lose gameplay since the last successful save. It can also duplicate items. See
+<a href="#duplication" class="">Item duplication</a>. A crash right after a failed save can also lose its rescue copy.
+While storage is stalled, more than ten seconds of play can be lost. A failed save of the shared
+data also leaves that server&#x27;s local data at its previous state until the next successful save.</p>
+<p>SoulSync 1.0 has no command to delete one player&#x27;s data, for example for a deletion request. A
+plugin can remove a player through Hytale&#x27;s player storage (<code>PlayerStorage.remove</code>) while the
+player is offline on every server. That deletes their shared data with its history, and this
+server&#x27;s local data. It does not reach the local data on other servers. It also does not reach
+any rescue capture for the player that is still waiting on a server. Clean up both on the
+affected servers before you reuse the same player UUID.</p>
+<p>The checks of which server holds a player do not guarantee uninterrupted access. They do not
+protect against losing the database, and they do not replace independent backups. They also do
+not protect against external tools that change player data directly, or against servers with
+incompatible storage behavior.</p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/docs/reference/snapshots-and-backups/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Snapshots and backups</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#one-owner-for-shared-data" class="table-of-contents__link toc-highlight">One server holds a player&#39;s shared data</a></li><li><a href="#a-player-moves-between-servers" class="table-of-contents__link toc-highlight">A player moves between servers</a></li><li><a href="#import-maintenance" class="table-of-contents__link toc-highlight">Import maintenance</a></li><li><a href="#what-players-notice" class="table-of-contents__link toc-highlight">What players notice, with the default timings</a></li><li><a href="#a-database-outage-and-recovery" class="table-of-contents__link toc-highlight">A database outage and recovery</a></li><li><a href="#join-notifications" class="table-of-contents__link toc-highlight">Join notifications</a></li><li><a href="#shared-and-local-data-are-separate" class="table-of-contents__link toc-highlight">Shared and local data are separate</a></li><li><a href="#when-a-save-fails" class="table-of-contents__link toc-highlight">When a save fails</a><ul><li><a href="#when-a-final-save-fails" class="table-of-contents__link toc-highlight">When a final save fails</a></li></ul></li><li><a href="#other-plugins" class="table-of-contents__link toc-highlight">Other plugins that change a player&#39;s data</a></li><li><a href="#hytale-version-checks" class="table-of-contents__link toc-highlight">Hytale compatibility</a></li><li><a href="#duplication" class="table-of-contents__link toc-highlight">Item duplication: what SoulSync prevents and what it does not</a></li><li><a href="#what-this-protection-does-not-cover" class="table-of-contents__link toc-highlight">What this protection does not cover</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Start here</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/docs/getting-started/installation/">Install SoulSync</a></li><li class="footer__item"><a class="footer__link-item" href="/docs/guides/initial-import/">Import existing players</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Operate your servers</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/docs/reference/configuration/">Configuration</a></li><li class="footer__item"><a class="footer__link-item" href="/docs/guides/troubleshooting/">Troubleshooting</a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">© 2026 HiWire. Built with Docusaurus.</div></div></div></footer></div>
+</body>
+</html>

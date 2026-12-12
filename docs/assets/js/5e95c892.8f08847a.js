@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunksoulsync_docs||=[]).push([[9647],{7121(s,e,r){r.r(e),r.d(e,{default:()=>t});r(6540);var c=r(4164),u=r(7559),a=r(5500),l=r(2831),n=r(9139),o=r(4848);function t(s){return(0,o.jsx)(a.e3,{className:(0,c.A)(u.G.wrapper.docsPages),children:(0,o.jsx)(n.A,{children:(0,l.v)(s.route.routes)})})}}}]);

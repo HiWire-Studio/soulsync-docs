@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-getting-started/installation" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">Install SoulSync | SoulSync</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://soulsync.hiwire-studio.com/docs/getting-started/installation/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Install SoulSync | SoulSync"><meta data-rh="true" name="description" content="Install SoulSync on one server or a server group, connect the database, and switch Hytale&#x27;s player storage to SoulSync."><meta data-rh="true" property="og:description" content="Install SoulSync on one server or a server group, connect the database, and switch Hytale&#x27;s player storage to SoulSync."><link data-rh="true" rel="icon" href="/docs/img/soulsync.svg"><link data-rh="true" rel="canonical" href="https://soulsync.hiwire-studio.com/docs/getting-started/installation/"><link data-rh="true" rel="alternate" href="https://soulsync.hiwire-studio.com/docs/getting-started/installation/" hreflang="en"><link data-rh="true" rel="alternate" href="https://soulsync.hiwire-studio.com/docs/getting-started/installation/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Install SoulSync","item":"https://soulsync.hiwire-studio.com/docs/getting-started/installation"}]}</script><link rel="stylesheet" href="/docs/assets/css/styles.943a1984.css">
+<script src="/docs/assets/js/runtime~main.92400a4c.js" defer="defer"></script>
+<script src="/docs/assets/js/main.d9a082b3.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/docs/img/soulsync.svg"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/docs/"><div class="navbar__logo"><img src="/docs/img/soulsync.svg" alt="" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/docs/img/soulsync.svg" alt="" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">SoulSync</b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/docs/getting-started/installation/">Get started</a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/docs/guides/initial-import/">Import player data</a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/docs/reference/commands/">Commands</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/docs/"><span class="linkLabel_WmDU">SoulSync documentation</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/docs/getting-started/how-it-works/"><span class="categoryLinkLabel_W154">Get started</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/getting-started/how-it-works/"><span class="linkLabel_WmDU">How SoulSync works</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/docs/getting-started/installation/"><span class="linkLabel_WmDU">Install SoulSync</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/getting-started/license/"><span class="linkLabel_WmDU">Your license</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/getting-started/shared-and-local-data/"><span class="linkLabel_WmDU">Shared and local player data</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/getting-started/comparison/"><span class="linkLabel_WmDU">Compare SoulSync</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="true" href="/docs/guides/initial-import/"><span class="categoryLinkLabel_W154">Guides</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/guides/initial-import/"><span class="linkLabel_WmDU">Import existing Hytale players</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/guides/import-recovery/"><span class="linkLabel_WmDU">When an import stops</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/guides/server-changes/"><span class="linkLabel_WmDU">Add, move, rename or remove a server</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/guides/reset-player-data/"><span class="linkLabel_WmDU">Reset all player data</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/guides/moving-between-backends/"><span class="linkLabel_WmDU">Move between storage backends</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/guides/changing-the-split/"><span class="linkLabel_WmDU">Change the shared/local split</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/guides/troubleshooting/"><span class="linkLabel_WmDU">Troubleshooting</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/reference/configuration/"><span class="categoryLinkLabel_W154">Reference</span></a></div></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/docs/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Get started</span></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Install SoulSync</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Install SoulSync</h1></header><p>This guide sets up SoulSync on new servers.</p>
+<ul>
+<li class="">If your servers already have players, follow this guide up to section 3. Then continue with
+<a class="" href="/docs/guides/initial-import/">Import existing players</a> instead of switching the storage right
+away.</li>
+<li class="">If a server used SoulSync before and you went back to default Hytale storage, read
+<a href="#switch-back-to-soulsync" class="">Switch back to SoulSync later</a> instead.</li>
+</ul>
+<p>New to the terms used here? Read <a class="" href="/docs/getting-started/how-it-works/">How SoulSync works</a> first.</p>
+<p>Paths on this page are relative to each server&#x27;s working directory. That is the directory that
+contains its <code>config.json</code>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-you-need">What you need<a href="#what-you-need" class="hash-link" aria-label="Direct link to What you need" title="Direct link to What you need" translate="no">​</a></h2>
+<ul>
+<li class="">A compatible Hytale server version (0.8.x) and Java 25. SoulSync checks Hytale compatibility at
+startup. See <a class="" href="/docs/reference/consistency/#hytale-version-checks">Hytale compatibility</a>.</li>
+<li class="">The distributable jar, <code>hiwire-soulsync-mod-&lt;version&gt;-all.jar</code>, from your BuiltByBit download.</li>
+<li class=""><strong>For more than one server:</strong> a database that every server in the server group can reach:
+PostgreSQL, MySQL, MariaDB or MongoDB. Use a dedicated database and a user that can create tables
+in it. SoulSync creates its tables itself on first start.
+<a class="" href="/docs/reference/configuration/#database-requirements">Database requirements</a> lists what each
+database needs and which versions were tested.</li>
+<li class=""><strong>For a single server:</strong> nothing else. SoulSync stores player data in files by default.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-install-the-mod">1. Install the mod<a href="#1-install-the-mod" class="hash-link" aria-label="Direct link to 1. Install the mod" title="Direct link to 1. Install the mod" translate="no">​</a></h2>
+<p>On every server that should share players:</p>
+<ol>
+<li class="">
+<p>If the server already has players, keep them out until SoulSync is set up in section 5. In the
+console of the running server, run <code>whitelist enable</code>. Check that the whitelist lets in only
+administrators, also through permission groups. After section 5, set the whitelist back to how
+it was.</p>
+</li>
+<li class="">
+<p>Stop the server.</p>
+</li>
+<li class="">
+<p>Copy <code>hiwire-soulsync-mod-&lt;version&gt;-all.jar</code> into its <code>mods/</code> directory. Install exactly one copy.</p>
+</li>
+<li class="">
+<p>Start the server once, then stop it again. SoulSync creates its configuration and its
+default file storage:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">mods/HiWire_SoulSync/</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">├── soulsync.yml    # this server&#x27;s settings</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">├── backends.yml    # the storage connections</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">├── translations/   # the texts players see, see &quot;Customise player messages&quot;</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">├── players/        # the default file storage for player data, with two hidden control files</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">├── soulsync-runtime.lock  # held while the server runs</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">└── local-replay-epoch  # decides whether kept copies of local data can be put back</span><br></div></code></pre></div></div>
+<p>After section 4, with the default file local storage, SoulSync adds:</p>
+<ul>
+<li class=""><code>local/</code>: this server&#x27;s local data, such as positions.</li>
+<li class=""><code>local-storage.json</code>: the record of which local store this server uses.</li>
+</ul>
+<p>Edit only <code>soulsync.yml</code>, <code>backends.yml</code> and the files in <code>translations/</code>. Leave everything
+else in this directory alone, hidden files included. Include the whole directory in the
+server&#x27;s backups. See <a class="" href="/docs/reference/configuration/#files-soulsync-keeps">Files SoulSync keeps</a>.</p>
+<p>While <code>config.json</code> does not name SoulSync as the player storage yet, this start does not
+decide anything. SoulSync records some choices only at the first start with SoulSync as the
+player storage, in section 4. These choices are where local data is kept,
+and whether positions are copied from the Hytale player files.</p>
+<p>The server log of this start shows these lines from SoulSync, among others.
+<a class="" href="/docs/guides/troubleshooting/#startup-lines">Lines every start writes</a> describes them.</p>
+<ul>
+<li class=""><code>SoulSync license: active (…)</code>, or <code>trial (…)</code> for a demo: the license lets players join. See
+<a class="" href="/docs/getting-started/license/#how-it-is-checked">License</a>.</li>
+<li class=""><code>SoulSync is installed but is not this server&#x27;s player storage</code>: expected until section 4.</li>
+<li class=""><code>SoulSync is admitting joins</code>: SoulSync lets joins through. At this point it does not mean
+that SoulSync stores players yet. That starts in section 4.</li>
+</ul>
+</li>
+</ol>
+<p>Installing the jar does not change where Hytale stores players yet. That happens in section 4.
+Until then, SoulSync writes a warning in the server log. Administrators with the <code>soulsync.status</code>
+permission see the same warning in chat when they join:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">SoulSync is installed but is not this server&#x27;s player storage</span><br></div></code></pre></div></div>
+<p>Other players see nothing. To grant the permission, see
+<a class="" href="/docs/reference/commands/#permissions">Give administrators the commands</a>.</p>
+<p><strong>Things to watch</strong></p>
+<ul>
+<li class="">Until section 4, a player who joins is still saved by Hytale&#x27;s default storage, not by SoulSync.
+That is why step 1 keeps players out.</li>
+<li class="">Hytale warns <code>Skipping pack at HiWire_SoulSync: missing or invalid manifest.json</code> at every
+start. That warning is harmless. See
+<a class="" href="/docs/guides/troubleshooting/#skipping-pack">Troubleshooting</a>.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-connect-the-database">2. Connect the database<a href="#2-connect-the-database" class="hash-link" aria-label="Direct link to 2. Connect the database" title="Direct link to 2. Connect the database" translate="no">​</a></h2>
+<p>Skip this step for a single server that keeps the default file storage.</p>
+<p>In <code>mods/HiWire_SoulSync/backends.yml</code>, add your database as a named entry. For PostgreSQL:</p>
+<div class="language-yaml codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-yaml codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token key atrule" style="color:#00a4db">backends</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token key atrule" style="color:#00a4db">postgres</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token key atrule" style="color:#00a4db">type</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> jdbc</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token key atrule" style="color:#00a4db">properties</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">      </span><span class="token key atrule" style="color:#00a4db">jdbcUrl</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> jdbc</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain">postgresql</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain">//db.example.net</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain">5432/soulsync</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">      </span><span class="token key atrule" style="color:#00a4db">username</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> soulsync</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">      </span><span class="token key atrule" style="color:#00a4db">password</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> replace</span><span class="token punctuation" style="color:#393A34">-</span><span class="token plain">with</span><span class="token punctuation" style="color:#393A34">-</span><span class="token plain">your</span><span class="token punctuation" style="color:#393A34">-</span><span class="token plain">database</span><span class="token punctuation" style="color:#393A34">-</span><span class="token plain">password</span><br></div></code></pre></div></div>
+<p>The name <code>postgres</code> is your choice. MySQL, MariaDB and MongoDB examples are in the
+<a class="" href="/docs/reference/configuration/#storage-choices">configuration reference</a>. Use the same entry on
+every server that should share players. Servers that should not share players, such as a separate
+creative network, form their own server group. That server group needs a database of its own. See
+<a class="" href="/docs/getting-started/how-it-works/#several-server-groups">Several server groups</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="3-name-the-server-and-select-the-storage">3. Name the server and select the storage<a href="#3-name-the-server-and-select-the-storage" class="hash-link" aria-label="Direct link to 3. Name the server and select the storage" title="Direct link to 3. Name the server and select the storage" translate="no">​</a></h2>
+<p>In <code>mods/HiWire_SoulSync/soulsync.yml</code>, give the server its ID and select the entry from section 2.
+A single server with the default file storage skips this step. It keeps
+<code>storage.backend: local-files</code> and needs no ID.</p>
+<div class="language-yaml codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-yaml codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token key atrule" style="color:#00a4db">server</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token key atrule" style="color:#00a4db">id</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> survival</span><span class="token punctuation" style="color:#393A34">-</span><span class="token number" style="color:#36acaa">1</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token key atrule" style="color:#00a4db">storage</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token key atrule" style="color:#00a4db">backend</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> postgres</span><br></div></code></pre></div></div>
+<p>This is a fragment. Change these keys in the generated file and leave the rest as it is.</p>
+<ul>
+<li class=""><strong>The server ID must be unique in the server group and must never change.</strong> SoulSync ties the
+server&#x27;s local data (positions, worlds) to it. Use <code>survival-2</code> on the next server, and so on.
+The ID is required whenever servers share a database.</li>
+<li class=""><strong>Decide now what stays local.</strong> Some fields stay on each server, and the others are shared.
+This choice is called the <em>split</em> (<code>document.serverLocal</code>). The generated file keeps world and
+position data local and shares everything else. That is the right choice for most server
+groups. Read <a class="" href="/docs/getting-started/shared-and-local-data/">Shared and local data</a> before you change it. Every server
+in the server group must use the same list. To change it later, you must stop every server in
+the server group and convert the stored data with the <a class="" href="/docs/reference/offline-tool/">offline tool</a>.</li>
+</ul>
+<p><strong>Things to watch</strong></p>
+<ul>
+<li class="">Players can see the server ID in the support reference of SoulSync&#x27;s messages. Choose an ID that
+you do not mind them seeing. See
+<a class="" href="/docs/reference/configuration/#customise-player-messages">Customise player messages</a>.</li>
+<li class="">A single server on the default file storage or on SQLite can leave the ID out. It then runs as
+<code>local</code>. It keeps that ID if it joins a server group later, and players see it in the support
+reference. So if the server may ever join a server group, give it its real ID now. Set it before
+the server first starts with SoulSync as Hytale&#x27;s player storage. Changing the ID later costs its
+players their position on it (see <a class="" href="/docs/guides/server-changes/#rename-a-server">Rename a server</a>).</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="set-the-id-at-startup">Setting the ID at startup instead<a href="#set-the-id-at-startup" class="hash-link" aria-label="Direct link to Setting the ID at startup instead" title="Direct link to Setting the ID at startup instead" translate="no">​</a></h3>
+<p>You can also pass the ID when the server starts. Then every server in the server group can use an
+identical copy of <code>soulsync.yml</code>. The Java argument <code>-Dsoulsync.serverId=survival-1</code>, placed before
+<code>-jar</code>, wins over <code>server.id</code>. <a class="" href="/docs/reference/configuration/#server-identity">Server identity</a>
+shows the full order. Java also reads the standard variable <code>JAVA_TOOL_OPTIONS</code> on every start. So
+you can set the argument in the environment instead:</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token builtin class-name">export</span><span class="token plain"> </span><span class="token assign-left variable" style="color:#36acaa">JAVA_TOOL_OPTIONS</span><span class="token operator" style="color:#393A34">=</span><span class="token string" style="color:#e3116c">&quot;-Dsoulsync.serverId=survival-1&quot;</span><br></div></code></pre></div></div>
+<p>Set it in the environment that the server process starts with, for example in its start script
+before the <code>java</code> line.</p>
+<p>In Kubernetes, run the servers as a StatefulSet and use each pod&#x27;s name as its ID. A StatefulSet
+pod keeps its name (<code>survival-0</code>, <code>survival-1</code>, …) and its volume across restarts. That is what the
+server ID needs. Add this to the server container:</p>
+<div class="language-yaml codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-yaml codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token key atrule" style="color:#00a4db">env</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token punctuation" style="color:#393A34">-</span><span class="token plain"> </span><span class="token key atrule" style="color:#00a4db">name</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> POD_NAME</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token key atrule" style="color:#00a4db">valueFrom</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">      </span><span class="token key atrule" style="color:#00a4db">fieldRef</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">        </span><span class="token key atrule" style="color:#00a4db">fieldPath</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> metadata.name</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token punctuation" style="color:#393A34">-</span><span class="token plain"> </span><span class="token key atrule" style="color:#00a4db">name</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> JAVA_TOOL_OPTIONS</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token key atrule" style="color:#00a4db">value</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;-Dsoulsync.serverId=$(POD_NAME)&quot;</span><br></div></code></pre></div></div>
+<p><strong>Things to watch</strong></p>
+<ul>
+<li class="">The configuration files <code>soulsync.yml</code> and <code>backends.yml</code> can be the same on every server.
+Each server still needs its own <code>mods/HiWire_SoulSync/</code> directory. Never share that directory
+between servers, because it holds that server&#x27;s own local data.</li>
+<li class="">If your image already sets <code>JAVA_TOOL_OPTIONS</code>, add the argument to its value instead of
+replacing it.</li>
+<li class="">Do not derive the ID from a Deployment&#x27;s pod name. Those names change on every restart, and a
+server whose ID changed does not start.</li>
+</ul>
+<div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"></path></svg></span>Servers that already have players</div><div class="admonitionContent_BuS1"><p>Stop here and follow <a class="" href="/docs/guides/initial-import/">Import existing players</a>. The import decides
+which server&#x27;s player files become everyone&#x27;s shared data. It also tells you when to switch each
+server to SoulSync.</p></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="4-switch-hytales-player-storage-to-soulsync">4. Switch Hytale&#x27;s player storage to SoulSync<a href="#4-switch-hytales-player-storage-to-soulsync" class="hash-link" aria-label="Direct link to 4. Switch Hytale&#x27;s player storage to SoulSync" title="Direct link to 4. Switch Hytale&#x27;s player storage to SoulSync" translate="no">​</a></h2>
+<p>For a new server with no players to import, edit the existing <code>PlayerStorage</code> section in the
+server&#x27;s <code>config.json</code>:</p>
+<div class="language-json codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-json codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token property" style="color:#36acaa">&quot;PlayerStorage&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;Type&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;SoulSync&quot;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token punctuation" style="color:#393A34">}</span><br></div></code></pre></div></div>
+<p>Change only the <code>Type</code> value to <code>&quot;SoulSync&quot;</code>. Keep any other keys in the section, such as <code>Path</code>.
+The initial import and <code>extract-local</code> read it. Start the server.</p>
+<p><code>config.json</code> also has a section <code>UniverseResourceStorage</code> with <code>&quot;Type&quot;: &quot;Hytale&quot;</code>. Leave that one
+as it is. If it says <code>SoulSync</code>, the server stops at startup with
+<code>No codec is registered for the type &quot;SoulSync&quot; that &quot;Type&quot; names</code>.</p>
+<p>The server log now shows that SoulSync saves the players. The server ID is in brackets, or <code>local</code>
+on a single server without an ID:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">SoulSync is now the server&#x27;s player storage (survival-1)</span><br></div></code></pre></div></div>
+<p>The warning <code>SoulSync is installed but is not this server&#x27;s player storage</code> no longer appears.
+On this start, SoulSync also copies positions from the server&#x27;s Hytale player files and logs what
+it found. See <a class="" href="/docs/getting-started/shared-and-local-data/#existing-players">Existing players</a>. On a new server, the
+line is:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">Local extraction on this first start found no player files (&lt;uuid&gt;.json) in …; players spawn fresh on this server. …</span><br></div></code></pre></div></div>
+<p>On a server that had players, it is:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">Local extraction on this first start copied local data from …: &lt;n&gt; player(s) filled in, …</span><br></div></code></pre></div></div>
+<p>In a new server group, start one server first. It creates SoulSync&#x27;s tables in the database. Start
+the other servers once its log shows <code>SoulSync is now the server&#x27;s player storage</code>. A server
+started at the same moment may find the tables incomplete. It then waits up to 60 seconds for
+them. When the tables are complete, its log shows this line:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">SoulSync&#x27;s tables in the database are complete now</span><br></div></code></pre></div></div>
+<p>The server then goes on starting. If the tables are still incomplete after 60 seconds, it stops.
+See <a class="" href="/docs/guides/troubleshooting/#tables-incomplete">Troubleshooting</a>. Often both servers simply
+start. Then the <code>Dataset</code> line of <code>/soulsync status</code> shows the same ID on both.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="5-check-the-setup">5. Check the setup<a href="#5-check-the-setup" class="hash-link" aria-label="Direct link to 5. Check the setup" title="Direct link to 5. Check the setup" translate="no">​</a></h2>
+<p>SoulSync needs a few more seconds after Hytale reports that the server booted. Wait until the
+server log shows this line before you check anything:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">SoulSync is admitting joins</span><br></div></code></pre></div></div>
+<p>The log can show this line instead:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">SoulSync storage is ready, but every join is refused: …</span><br></div></code></pre></div></div>
+<p>Then SoulSync works, but it does not let players in. The line says why and what to do. For
+example, the license may not let players join on a jar without a license. The line then says
+<code>the SoulSync license does not admit new joins …</code>. See <a class="" href="/docs/getting-started/license/#joins-refused">Your license</a>.</p>
+<p>If SoulSync detects an incompatible Hytale version at startup, storage does not start and every
+join is refused. See <a class="" href="/docs/guides/troubleshooting/#hytale-version-incompatible">Troubleshooting</a>.</p>
+<p>If none of these lines appears, run <code>soulsync status</code>. Its <code>Admission:</code> line names the reason.</p>
+<ol>
+<li class="">
+<p>In the server console, run <code>soulsync status</code>. Its answer has many lines.
+<a class="" href="/docs/reference/commands/#soulsync-status"><code>/soulsync status</code></a> explains them. For a new setup,
+these lines matter. The example shows a single server with the default file storage:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">SoulSync status - server local (single-server-default), SoulSync 1.0.0 (build …), process started …</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">Backend yaml (local-files): …/mods/HiWire_SoulSync/players, scope single server</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">Admission: open</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">Player storage: SoulSync (active)</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">Hytale version: Hytale 0.8.0 (release, 741cd1d) - compatible</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">License: active, admits joins, from the jar&#x27;s license resource</span><br></div></code></pre></div></div>
+<ul>
+<li class="">
+<p>The first line names the server ID. That is the one you gave it in section 3, or <code>local</code> on a
+single server without an ID.</p>
+</li>
+<li class="">
+<p><code>Backend</code> names the entry you selected in section 3. It shows <code>scope server group</code> when
+servers share it.</p>
+</li>
+<li class="">
+<p><code>Admission: open</code> means players can join. <code>Admission: refused (…)</code> names what keeps them
+out, for example:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">refused (the SoulSync license does not admit new joins (missing); …)</span><br></div></code></pre></div></div>
+</li>
+<li class="">
+<p><code>Player storage: SoulSync (active)</code> means Hytale saves players through SoulSync.</p>
+</li>
+<li class="">
+<p><code>Hytale version: … - compatible</code> means SoulSync&#x27;s startup check passed on this Hytale version.</p>
+</li>
+<li class="">
+<p><code>License: active</code> means the license from your download is in order.
+<code>from the jar&#x27;s license resource</code> means it found the license inside the jar. A demo shows
+<code>trial, admits joins until &lt;date&gt;</code> instead. With a jar that carries no license, the line says
+<code>missing, joins refused</code>. See <a class="" href="/docs/getting-started/license/">Your license</a>.</p>
+</li>
+</ul>
+</li>
+<li class="">
+<p>Run <code>soulsync check</code>. It repeats the startup checks, including whether the database can be
+reached. It lists anything that is misconfigured.</p>
+</li>
+<li class="">
+<p>Join the server and check that your player is saved. Pick up an item, walk some distance
+away, leave the server and join again. The item is still in your inventory and you are where
+you left.</p>
+</li>
+<li class="">
+<p>To use the <code>/soulsync</code> commands in-game, give your administrators their permissions. See
+<a class="" href="/docs/reference/commands/#permissions">Give administrators the commands</a>. In the console they
+need none.</p>
+</li>
+<li class="">
+<p>With several servers: move to another server with your usual transfer method. Your inventory
+should arrive. Your position on that server is that server&#x27;s own.</p>
+</li>
+</ol>
+<p>Redis is not needed. By default, when a player joins, the server tells the server they came from
+through the database. That server then lets go of the player quickly. If you want to use Redis for
+this instead, see
+<a class="" href="/docs/reference/configuration/#join-messages-and-redis">Join notifications and Redis</a>.</p>
+<p>To be told later when something goes wrong, see
+<a class="" href="/docs/guides/troubleshooting/#lines-to-alert-on">Lines to watch or alert on</a>.</p>
+<p><strong>Things to watch</strong></p>
+<ul>
+<li class="">Until <code>SoulSync is admitting joins</code> appears, <code>soulsync status</code> shows
+<code>Admission: refused (SoulSync storage is starting…)</code>. In that time, <code>soulsync check</code> can show
+<code>info</code> items that go away by themselves.</li>
+<li class=""><code>SoulSync is admitting joins</code> only says that SoulSync lets players join. It also appears while
+Hytale still stores players itself. Two things prove the switch of section 4. The first is
+<code>SoulSync is now the server&#x27;s player storage (…)</code> in the log of every start since then. The
+second is <code>Player storage: SoulSync (active)</code> in <code>soulsync status</code>.</li>
+<li class="">If <code>soulsync check</code> answers <code>undetermined - busy</code>, other diagnostic work was still using the
+storage, for example another check. Run it again after a few seconds.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="stop-and-restart">Stop and restart a server<a href="#stop-and-restart" class="hash-link" aria-label="Direct link to Stop and restart a server" title="Direct link to Stop and restart a server" translate="no">​</a></h2>
+<p>Stop a server the normal way, with <code>stop</code> in its console or your host&#x27;s stop button. Players on it
+are disconnected and SoulSync writes their final saves. The server waits up to
+<code>storage.executor.shutdownSeconds</code> (30 seconds) for those saves before it exits. SoulSync reports a
+save that did not go through in the log. See
+<a class="" href="/docs/guides/troubleshooting/#shutdown-reports-outcome-unknown">Troubleshooting</a>.</p>
+<p>If you kill the process instead, players lose what they did since their last successful save.
+Other servers can take those players only after the server&#x27;s hold on them expires
+(<code>session.expirationSeconds</code>, 35 seconds). See
+<a class="" href="/docs/reference/consistency/#what-players-notice">What players notice</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="update-soulsync">Update SoulSync<a href="#update-soulsync" class="hash-link" aria-label="Direct link to Update SoulSync" title="Direct link to Update SoulSync" translate="no">​</a></h2>
+<p>Every server in the server group must run the same SoulSync version. Update all servers of a
+server group together.</p>
+<p>SoulSync stores a data format number with the player data. A release that cannot use the stored
+player data does not start. It names both numbers, and it stops before it changes anything. So a
+server you forgot to update cannot write to player data that a newer release has changed. See
+<a class="" href="/docs/guides/troubleshooting/#data-format">The server refuses to start: data format</a>. The release
+notes say when an update changes the data format. They then name a <code>soulsync-tool</code> step that you
+run while every server is stopped.</p>
+<p>To update:</p>
+<ol>
+<li class="">
+<p>Stop every server in the server group and make sure each process has exited.</p>
+</li>
+<li class="">
+<p>Back up the database and the <code>mods/HiWire_SoulSync/</code> directory of every server in the server
+group, now that nothing changes them.</p>
+</li>
+<li class="">
+<p>On every server, replace the SoulSync jar in <code>mods/</code> with the new one. Keep exactly one copy.</p>
+</li>
+<li class="">
+<p>Start the servers and check each one with <code>soulsync status</code>. Its first line names the SoulSync
+version:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">SoulSync status - server survival-1 (configuration), SoulSync 1.0.0, …</span><br></div></code></pre></div></div>
+<p>The startup line <code>SoulSync 1.0.0 (build …) started as survival-1</code> in the server log names it
+too. The version must be the same on every server.</p>
+</li>
+</ol>
+<p>The license keeps working. The new jar from your download carries your license. A <code>license.key</code>
+that you created in <code>mods/HiWire_SoulSync/license/</code> stays where it is.</p>
+<p>Going back to an older SoulSync version is not supported. The first start of a new version may
+update the tables. An older release also cannot use player data whose data format a newer release
+raised. If you go back anyway, anything played since the update is lost. To go back:</p>
+<ol>
+<li class="">Stop every server.</li>
+<li class="">Restore the database and the <code>mods/HiWire_SoulSync/</code> directories from the backup of step 2.</li>
+<li class="">Put the old jar back.</li>
+<li class="">Start the servers.</li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="update-hytale">Update Hytale<a href="#update-hytale" class="hash-link" aria-label="Direct link to Update Hytale" title="Direct link to Update Hytale" translate="no">​</a></h3>
+<p>SoulSync checks at startup whether the Hytale server provides the login and storage interfaces it
+needs. It also checks that player data round-trips without dropping unknown mod data. Test a new
+Hytale version on a test server before updating production servers.</p>
+<p>After you update Hytale, check the server log and run <code>soulsync status</code> in the console. The
+<code>Hytale version:</code> line should end with <code>- compatible</code>. If a Hytale update changes something
+SoulSync needs, SoulSync refuses to start its storage and refuses every join. Update SoulSync for
+that Hytale version, or stay on the previous Hytale version. See
+<a class="" href="/docs/reference/consistency/#hytale-version-checks">Hytale compatibility</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="go-back-to-default-hytale-storage">Go back to default Hytale storage<a href="#go-back-to-default-hytale-storage" class="hash-link" aria-label="Direct link to Go back to default Hytale storage" title="Direct link to Go back to default Hytale storage" translate="no">​</a></h2>
+<p>SoulSync has no command that copies player data back into Hytale&#x27;s own player files. When a server
+uses default Hytale storage again, Hytale reads its own player files again. By default, these are
+<code>universe/players/&lt;uuid&gt;.json</code>. SoulSync never writes those files. So they still hold each player&#x27;s
+state from the moment the server switched to SoulSync. This means:</p>
+<ul>
+<li class="">Everything players did while SoulSync saved them stays in SoulSync&#x27;s storage and is not carried
+back.</li>
+<li class="">A player who first joined after the switch has no file there and starts as a new player.</li>
+<li class="">In a server group, each server reads its own player files again. So a player&#x27;s inventory is no
+longer the same on every server.</li>
+</ul>
+<p>If that is what you want:</p>
+<ol>
+<li class="">Stop the server.</li>
+<li class="">Back up its <code>mods/HiWire_SoulSync/</code> directory, and the database if you use one. They are the
+only copy of what players did under SoulSync.</li>
+<li class="">In <code>config.json</code>, set the <code>PlayerStorage</code> <code>Type</code> back to what it was before, usually
+<code>&quot;Hytale&quot;</code>.</li>
+<li class="">Remove the SoulSync jar from <code>mods/</code>.</li>
+<li class="">Start the server.</li>
+</ol>
+<p>Leave the <code>mods/HiWire_SoulSync/</code> directory where it is. You need it if you
+<a href="#switch-back-to-soulsync" class="">switch back to SoulSync later</a>. While the jar is gone, Hytale warns
+<code>Skipping pack at HiWire_SoulSync: missing or invalid manifest.json</code> at every start. That warning
+is harmless. See <a class="" href="/docs/guides/troubleshooting/#skipping-pack">Troubleshooting</a>.</p>
+<p><strong>Things to watch</strong></p>
+<ul>
+<li class="">Change <code>config.json</code> before you remove the jar. The value <code>&quot;SoulSync&quot;</code> only works while SoulSync
+is installed.</li>
+<li class="">Do not leave the jar installed. While it stays installed, SoulSync keeps running and can still
+keep players out. An example is a server that was the source of an
+<a class="" href="/docs/guides/initial-import/">initial import</a>.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="switch-back-to-soulsync">Switch back to SoulSync later<a href="#switch-back-to-soulsync" class="hash-link" aria-label="Direct link to Switch back to SoulSync later" title="Direct link to Switch back to SoulSync later" translate="no">​</a></h3>
+<p>If you kept the database and <code>mods/HiWire_SoulSync/</code>, SoulSync&#x27;s storage still holds what players
+had when you left. Hytale&#x27;s player files now hold what players did in between. You choose which of
+the two players continue with:</p>
+<ul>
+<li class="">
+<p><strong>What SoulSync kept, without an import (recommended).</strong> Players get their shared data
+(inventory, stats and mod data) and positions as they were when you left. What they did under
+default Hytale storage in between is lost. A player who first joined in between starts as a new
+player again.</p>
+</li>
+<li class="">
+<p><strong>The Hytale player files, with an import.</strong> An <a class="" href="/docs/guides/initial-import/">initial import</a>
+replaces SoulSync&#x27;s stored data with the player files of one server, the source. These files
+include the time in between. All of the import&#x27;s rules apply:</p>
+<ul>
+<li class="">The source server&#x27;s files become every player&#x27;s shared data.</li>
+<li class="">Players without a file there are removed from the stored data. An example is players who only
+played while SoulSync was in use.</li>
+<li class="">The history of earlier saves is replaced.</li>
+</ul>
+<p>Positions on the other servers stay as SoulSync kept them.</p>
+</li>
+</ul>
+<p>Choose the import only if the time under default Hytale storage matters more to you than what
+SoulSync kept.</p>
+<p>To switch back without an import:</p>
+<ol>
+<li class="">Stop the server.</li>
+<li class="">Put the SoulSync jar back into <code>mods/</code>. Keep <code>mods/HiWire_SoulSync/</code> as it is, or put back the
+copy from your backup. If you have neither, <a class="" href="/docs/guides/troubleshooting/#asking-for-help">ask for help</a>
+before you start the server.</li>
+<li class="">In <code>config.json</code>, set the <code>PlayerStorage</code> <code>Type</code> to <code>&quot;SoulSync&quot;</code>.</li>
+<li class="">Start the server. The log shows <code>SoulSync is now the server&#x27;s player storage (…)</code>. Check the
+setup as in <a href="#5-check-the-setup" class="">step 5</a>.</li>
+</ol>
+<p>Do not run <code>soulsync import start --confirm</code> on this way back. The import is meant for the first
+switch to SoulSync. Here it would replace what SoulSync kept.</p>
+<p>To switch back with an import, put the jar back as in steps 1 and 2. Leave <code>PlayerStorage</code> at
+<code>&quot;Hytale&quot;</code> on the source server. Then follow <a class="" href="/docs/guides/initial-import/">Import existing players</a>.</p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/docs/getting-started/how-it-works/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">How SoulSync works</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/docs/getting-started/license/"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Your license</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#what-you-need" class="table-of-contents__link toc-highlight">What you need</a></li><li><a href="#1-install-the-mod" class="table-of-contents__link toc-highlight">1. Install the mod</a></li><li><a href="#2-connect-the-database" class="table-of-contents__link toc-highlight">2. Connect the database</a></li><li><a href="#3-name-the-server-and-select-the-storage" class="table-of-contents__link toc-highlight">3. Name the server and select the storage</a><ul><li><a href="#set-the-id-at-startup" class="table-of-contents__link toc-highlight">Setting the ID at startup instead</a></li></ul></li><li><a href="#4-switch-hytales-player-storage-to-soulsync" class="table-of-contents__link toc-highlight">4. Switch Hytale&#39;s player storage to SoulSync</a></li><li><a href="#5-check-the-setup" class="table-of-contents__link toc-highlight">5. Check the setup</a></li><li><a href="#stop-and-restart" class="table-of-contents__link toc-highlight">Stop and restart a server</a></li><li><a href="#update-soulsync" class="table-of-contents__link toc-highlight">Update SoulSync</a><ul><li><a href="#update-hytale" class="table-of-contents__link toc-highlight">Update Hytale</a></li></ul></li><li><a href="#go-back-to-default-hytale-storage" class="table-of-contents__link toc-highlight">Go back to default Hytale storage</a><ul><li><a href="#switch-back-to-soulsync" class="table-of-contents__link toc-highlight">Switch back to SoulSync later</a></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Start here</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/docs/getting-started/installation/">Install SoulSync</a></li><li class="footer__item"><a class="footer__link-item" href="/docs/guides/initial-import/">Import existing players</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Operate your servers</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/docs/reference/configuration/">Configuration</a></li><li class="footer__item"><a class="footer__link-item" href="/docs/guides/troubleshooting/">Troubleshooting</a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">© 2026 HiWire. Built with Docusaurus.</div></div></div></footer></div>
+</body>
+</html>

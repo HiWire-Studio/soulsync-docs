@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-guides/troubleshooting" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">Troubleshooting | SoulSync</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://soulsync.hiwire-studio.com/docs/guides/troubleshooting/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Troubleshooting | SoulSync"><meta data-rh="true" name="description" content="Find the cause of common SoulSync problems at startup, when players join, when saves fail, and during an import."><meta data-rh="true" property="og:description" content="Find the cause of common SoulSync problems at startup, when players join, when saves fail, and during an import."><link data-rh="true" rel="icon" href="/docs/img/soulsync.svg"><link data-rh="true" rel="canonical" href="https://soulsync.hiwire-studio.com/docs/guides/troubleshooting/"><link data-rh="true" rel="alternate" href="https://soulsync.hiwire-studio.com/docs/guides/troubleshooting/" hreflang="en"><link data-rh="true" rel="alternate" href="https://soulsync.hiwire-studio.com/docs/guides/troubleshooting/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Troubleshooting","item":"https://soulsync.hiwire-studio.com/docs/guides/troubleshooting"}]}</script><link rel="stylesheet" href="/docs/assets/css/styles.943a1984.css">
+<script src="/docs/assets/js/runtime~main.92400a4c.js" defer="defer"></script>
+<script src="/docs/assets/js/main.d9a082b3.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/docs/img/soulsync.svg"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/docs/"><div class="navbar__logo"><img src="/docs/img/soulsync.svg" alt="" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/docs/img/soulsync.svg" alt="" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">SoulSync</b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/docs/getting-started/installation/">Get started</a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/docs/guides/initial-import/">Import player data</a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/docs/reference/commands/">Commands</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/docs/"><span class="linkLabel_WmDU">SoulSync documentation</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="true" href="/docs/getting-started/how-it-works/"><span class="categoryLinkLabel_W154">Get started</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/getting-started/how-it-works/"><span class="linkLabel_WmDU">How SoulSync works</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/getting-started/installation/"><span class="linkLabel_WmDU">Install SoulSync</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/getting-started/license/"><span class="linkLabel_WmDU">Your license</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/getting-started/shared-and-local-data/"><span class="linkLabel_WmDU">Shared and local player data</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/getting-started/comparison/"><span class="linkLabel_WmDU">Compare SoulSync</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/docs/guides/initial-import/"><span class="categoryLinkLabel_W154">Guides</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/guides/initial-import/"><span class="linkLabel_WmDU">Import existing Hytale players</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/guides/import-recovery/"><span class="linkLabel_WmDU">When an import stops</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/guides/server-changes/"><span class="linkLabel_WmDU">Add, move, rename or remove a server</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/guides/reset-player-data/"><span class="linkLabel_WmDU">Reset all player data</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/guides/moving-between-backends/"><span class="linkLabel_WmDU">Move between storage backends</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/guides/changing-the-split/"><span class="linkLabel_WmDU">Change the shared/local split</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/docs/guides/troubleshooting/"><span class="linkLabel_WmDU">Troubleshooting</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/reference/configuration/"><span class="categoryLinkLabel_W154">Reference</span></a></div></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/docs/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Guides</span></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Troubleshooting</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Troubleshooting</h1></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="start-here">Start here<a href="#start-here" class="hash-link" aria-label="Direct link to Start here" title="Direct link to Start here" translate="no">​</a></h2>
+<p>Before changing anything, look at what SoulSync reports. These commands only read, so they are
+safe at any time. See <a class="" href="/docs/reference/commands/">Commands</a>.</p>
+<ul>
+<li class=""><code>/soulsync status</code> — is the server healthy? Did the database answer lately? Are players let in?
+It shows the last observations and never asks the database itself.</li>
+<li class=""><code>/soulsync check</code> — is the configuration valid and is the database reachable?</li>
+<li class=""><code>/soulsync player &lt;uuid-or-name&gt;</code> — which server holds the player, and is their data in order?</li>
+</ul>
+<p>Then read the server log. Hytale writes it to the console and to the files in the server&#x27;s
+<code>logs/</code> directory. SoulSync&#x27;s lines name the problem. A player who was refused sees a message
+with a <strong>reference</strong> such as <code>survival-1 0192…</code>. The reference starts with the ID of the server
+that wrote it, so search that server&#x27;s log for it. Where SoulSync logged the event, the line
+carries the full reference. Every join SoulSync refuses has a <code>Join refused</code> line. It shows the
+player&#x27;s UUID and the reference the player was shown.</p>
+<p>If you <a class="" href="/docs/reference/configuration/#customise-player-messages">hid server IDs from players</a>, a
+player reports only the second part (<code>0192…</code>). This part is unique, so search the logs of all
+your servers for it.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="reading-log-lines">Reading SoulSync&#x27;s log lines<a href="#reading-log-lines" class="hash-link" aria-label="Direct link to Reading SoulSync&#x27;s log lines" title="Direct link to Reading SoulSync&#x27;s log lines" translate="no">​</a></h3>
+<p>The Hytale log names levels its own way. What this documentation calls an error appears as
+<code>SEVERE</code>, a warning as <code>WARN</code>, and debug lines as <code>FINE</code>.</p>
+<p>Failures carry fields after the text, for example:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">failure.class=connectivity failure.certainty=unknown outcome=unknown reference=survival-1 0192…</span><br></div></code></pre></div></div>
+<table><thead><tr><th>Field</th><th>Values and meaning</th></tr></thead><tbody><tr><td><code>failure.class</code></td><td>What went wrong. <code>connectivity</code>: the database could not be reached or answered with an error. <code>ownership-lost</code>: this server no longer holds the player. <code>revision-conflict</code>: someone else wrote the player&#x27;s data in between. <code>local-half-failure</code>: this server&#x27;s local data could not be read or written. <code>corrupt-data</code>: stored data cannot be read. <code>import-maintenance</code>: an import or other maintenance is running. <code>storage-closed</code>: the server is starting or stopping. <code>queue-refused</code>: too much work was waiting. The other values are <code>invalid-configuration</code> and <code>other</code>.</td></tr><tr><td><code>failure.detail</code></td><td>More precise, when known. <code>lock-held</code>: another server holds the player. <code>join-pending</code>: another login of the same player is in progress. <code>local-pending</code> or <code>local-failed</code>: the player&#x27;s local data is still being written, or writing it failed. <code>generation-changed</code>: an import or a split change replaced the data in between. Other values, such as <code>player-absent</code>, <code>snapshot-conflict</code> and <code>permission-denied</code>, are for support.</td></tr><tr><td><code>outcome</code></td><td>For a failed save. <code>rejected</code> means nothing was written. <code>unknown</code> means it may have been written. The rescue copy keeps what was being saved. Whether the original save went through can still stay unknown. <code>failure.certainty</code> gives the same answer in more detail. <code>not-dispatched</code> and <code>confirmed-rejected</code> mean nothing was written. <code>unknown</code> means it may have been written. <code>committed</code> means it was written.</td></tr><tr><td><code>reference</code></td><td>Quote it when you ask for help.</td></tr></tbody></table>
+<p><code>unknown</code> in an answer means SoulSync could not find out in time. It is not a pass.</p>
+<p>Some warnings come from a library SoulSync uses, for example the database connection pool. Such a
+warning reads:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">library record; its free text is withheld (level, logger, fields and throwable metadata only)</span><br></div></code></pre></div></div>
+<p>SoulSync hides the library&#x27;s own text because it can contain connection details. Look for
+SoulSync failure lines near it, such as <code>Storage task failing</code>. Keep the warning in the log you
+share when you ask for help.</p>
+<p>Such a warning alone, with no SoulSync failure line near it, is harmless. Database drivers log
+some answers that SoulSync expects and handles. This happens, for example, while SoulSync checks a
+new, empty database before it creates its tables.</p>
+<p>Player messages on this page are quoted in SoulSync&#x27;s English wording. Your players may see them in
+another language or in your own wording. See
+<a class="" href="/docs/reference/configuration/#customise-player-messages">Customise player messages</a>. The
+<code>Join refused</code> line names the message by its key, for example <code>message=LockTimeout</code>. This table
+leads from the key to its entry:</p>
+<table><thead><tr><th><code>message=</code></th><th>Entry</th></tr></thead><tbody><tr><td><code>StorageUnavailable</code></td><td><a href="#storage-unavailable" class="">&quot;Storage is unavailable&quot;</a>, or <a href="#tool-maintenance" class="">Maintenance left by soulsync-tool</a></td></tr><tr><td><code>StorageUnavailable.NotActivated</code></td><td><a href="#not-ready-for-players" class="">&quot;This server is not ready for players yet&quot;</a></td></tr><tr><td><code>StorageUnavailable.LocalBinding</code></td><td><a href="#other-local-storage-binding-refusals" class="">Other &quot;local storage binding&quot; refusals</a></td></tr><tr><td><code>StorageUnavailable.IncompatibleHost</code></td><td><a href="#hytale-version-incompatible" class="">&quot;This server&#x27;s Hytale version is incompatible with SoulSync&quot;</a></td></tr><tr><td><code>StorageUnavailable.License</code></td><td><a href="#license-not-active" class="">&quot;This server&#x27;s SoulSync license is not active&quot;</a></td></tr><tr><td><code>StorageUnavailable.TrialEnded</code></td><td><a href="#trial-ended-message" class="">&quot;This server&#x27;s SoulSync trial has ended&quot;</a></td></tr><tr><td><code>ImportMaintenance</code></td><td><a href="#maintenance-message" class="">Players see a maintenance message</a></td></tr><tr><td><code>PolicyMismatch</code></td><td><a href="#stored-split-policy-differs" class="">&quot;the stored split policy differs from document.serverLocal&quot;</a></td></tr><tr><td><code>JoinPending</code></td><td><a href="#previous-login-still-processed" class="">&quot;Your previous login is still being processed&quot;</a></td></tr><tr><td><code>LockTimeout</code></td><td><a href="#a-join-waits-for-another-server" class="">A join waits for another server</a></td></tr><tr><td><code>LoadFailed</code></td><td><a href="#a-player-cannot-join-local-player-data-is-unreadable" class="">A player cannot join: local player data is unreadable</a></td></tr><tr><td><code>LocalUnavailable</code></td><td><a href="#local-data-not-ready" class="">&quot;Your local player data is not ready&quot;</a></td></tr><tr><td><code>SessionLost</code> (a disconnect, logged as <code>Session lost</code>)</td><td><a href="#session-lost" class="">&quot;This server no longer owns your player data&quot;</a></td></tr></tbody></table>
+<p><code>Starting</code> clears by itself once the server has started. For any other key, the log line with the
+same reference names the cause.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="lines-to-alert-on">Lines to watch or alert on<a href="#lines-to-alert-on" class="hash-link" aria-label="Direct link to Lines to watch or alert on" title="Direct link to Lines to watch or alert on" translate="no">​</a></h3>
+<p>SoulSync has no metrics endpoint. To learn about trouble without reading consoles, match these
+texts in the server logs. Hytale starts a new file under <code>logs/</code> at every server start, so a
+watcher has to follow the newest one. Each line contains the text shown after the time stamp and a
+prefix such as <code>[SoulSync] [TaskOutages]</code> or <code>[SoulSync|P]</code>. The level is in brackets:</p>
+<table><thead><tr><th>Log line</th><th>What it means</th></tr></thead><tbody><tr><td><code>Storage task failing</code> (<code>WARN</code>)</td><td>The database, Redis or a local store stopped answering. There is one line per server and storage task, not one per failure. So one database outage logs several lines on every server, each with its own <code>task=</code> (such as <code>join-transport</code>, <code>session-renewal</code> or <code>gate-poll</code>). <code>Storage task recovered</code> (<code>INFO</code>) ends each of them when that task next succeeds. A task can also run out of work during the outage. Then <code>Storage task stopped while failing</code> (<code>INFO</code>) ends it, and its <code>reason=</code> says why. This happens to <code>session-renewal</code> when the server holds no player any more. It happens to <code>rescue-upload</code> when no copy is left to upload. The next failure of that task logs a new <code>failing</code> line. Group the alerts per server. See <a href="#storage-unavailable" class="">&quot;Storage is unavailable&quot;</a>.</td></tr><tr><td><code>New joins are refused.</code> (<code>WARN</code>)</td><td>The server stopped letting players in after it had let them in. The reason follows. During a database outage, for example, it is <code>SoulSync cannot reach the player database. Please reconnect in a moment.</code> There is one line per server and reason. A server that is shutting down does not log it. This is the line to open an alert with.</td></tr><tr><td><code>New joins are admitted again</code> (<code>INFO</code>)</td><td>Once per server when it lets players in again after an outage or maintenance. This is the line to clear an alert with.</td></tr><tr><td><code>Rescue capture retained</code> (<code>INFO</code>)</td><td>A save failed and SoulSync kept a copy. During an outage this comes once per failed save, about every ten seconds for each online player. Each one follows a <code>WARN</code> such as <code>Player autosave failed</code> with a stack trace. Count these lines rather than alerting on each one. The copies are uploaded later (<code>Rescue capture uploaded</code>, or <code>Rescue capture kept for a manual restore</code> for a failed final save). See <a href="#rescue-capture-retained" class="">below</a>.</td></tr><tr><td><code>Rescue capture not retained</code> (<code>SEVERE</code>)</td><td>A save failed and SoulSync could not keep a copy either. What the player did since their last save can be lost. Alert on every one.</td></tr><tr><td><code>Final save attempt … failed</code> (<code>INFO</code>)</td><td>A player&#x27;s final save failed, and SoulSync tries it again. The final save is the save when a player leaves or the server stops. See <a href="#player-required-failed" class="">&quot;Player required failed&quot;</a>.</td></tr><tr><td><code>Recovered the player&#x27;s data from a rescue capture</code> (<code>INFO</code>)</td><td>SoulSync made the kept copy of a failed final save the player&#x27;s latest save. This is the player&#x27;s shared data. A second line follows for the local data, such as the position. <code>Wrote the player&#x27;s local data back from a rescue capture</code> means it is back too. <code>Local rescue capture kept for a manual restore</code> means it was not written back. See <a href="#kept-for-a-manual-restore" class="">below</a>.</td></tr><tr><td><code>Rescue capture kept for a manual restore</code> (<code>INFO</code>)</td><td>A kept copy cannot become the player&#x27;s latest save by itself. The reason follows. See <a href="#kept-for-a-manual-restore" class="">below</a>.</td></tr><tr><td><code>Session lost</code> (<code>SEVERE</code>)</td><td>The server lost its hold on a player. See <a href="#session-lost" class="">below</a>.</td></tr><tr><td><code>New joins are refused. SoulSync maintenance: …</code> (<code>WARN</code>)</td><td>A <code>soulsync-tool</code> change is unfinished, and nobody can join. This line also comes at startup, before the server has let anyone in. See <a href="#tool-maintenance" class="">Maintenance left by soulsync-tool</a>.</td></tr><tr><td><code>Join refused</code> (<code>INFO</code>)</td><td>One refused join. The line shows <code>player.id</code>, the player <code>message</code> (such as <code>StorageUnavailable</code>), the <code>reason</code> and the <code>reference</code> the player was shown. A player who keeps retrying into the same refusal is logged once a minute. The next line counts the attempts in between as <code>repeats=</code>. Search this line to find a player&#x27;s refusal. It is not an alert of its own.</td></tr><tr><td><code>SoulSync storage is ready, but every join is refused: …</code> (<code>WARN</code>)</td><td>The license lets nobody join.</td></tr><tr><td><code>SoulSync license: </code> followed by <code>trial ends within</code> (<code>WARN</code>), or <code>trial ended</code>, <code>expired</code>, <code>invalid</code>, <code>missing</code> or <code>check failed</code> (<code>SEVERE</code>)</td><td>The license changed. See <a href="#license" class="">License</a>.</td></tr><tr><td><code>SoulSync configuration invalid</code> (<code>SEVERE</code>)</td><td>The server did not start. See <a href="#startup" class="">Startup</a>.</td></tr></tbody></table>
+<p>One database outage logs several <code>Storage task failing</code> lines on every server, one per storage
+task. For one alert per server and outage, use the admission lines:</p>
+<ul>
+<li class="">Open the alert on <code>New joins are refused.</code></li>
+<li class="">Clear it on <code>New joins are admitted again</code>.</li>
+</ul>
+<p>Do not use the pairs of <code>Storage task failing</code> and <code>recovered</code> lines for this. A second reason can
+follow the first before players are let in again, for example maintenance during an outage. It
+logs a <code>New joins are refused.</code> line of its own.</p>
+<p>When the database is back, a server can log this line before it lets players in again:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">The stored dataset could not be read for reopening; new joins stay refused: …</span><br></div></code></pre></div></div>
+<p>It is an <code>INFO</code> line and one step of the recovery. The server tries again about every five
+seconds. When a try succeeds, it logs <code>New joins are admitted again</code>. Only if the line keeps
+coming does the server still fail to read the database.</p>
+<p>Also alert when a started server does not log <code>SoulSync is admitting joins</code> within a few minutes.
+Then something keeps joins closed, and <code>soulsync status</code> says what. For a script, <code>soulsync status</code>
+in the server console gives the same facts at any time. See
+<a class="" href="/docs/reference/commands/#soulsync-status"><code>/soulsync status</code></a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="startup-lines">Lines every start writes<a href="#startup-lines" class="hash-link" aria-label="Direct link to Lines every start writes" title="Direct link to Lines every start writes" translate="no">​</a></h3>
+<p>Besides the license line and <code>SoulSync is admitting joins</code>, every start logs these lines from
+SoulSync:</p>
+<ul>
+<li class=""><code>SoulSync 1.0.0 (build …) started as local (scope: single server)</code>: the jar and the build you
+run. Your line shows your version. Once you set them, it also shows your server ID and scope. A
+released jar shows nothing after the brackets. If the line ends with <code>; license key: test build</code>,
+see <a class="" href="/docs/reference/commands/#soulsync-license"><code>License key of this build</code></a>.</li>
+<li class=""><code>SoulSync player messages: the shipped texts, no texts of your own</code>: players see SoulSync&#x27;s
+own wording. See <a class="" href="/docs/reference/configuration/#customise-player-messages">Customise player messages</a>.</li>
+<li class=""><code>SoulSync host compatibility: Hytale 0.8.0 (release, 741cd1d) is compatible with this release</code>:
+this Hytale version passed SoulSync&#x27;s startup compatibility checks. Your line shows your Hytale
+version.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="startup">Startup<a href="#startup" class="hash-link" aria-label="Direct link to Startup" title="Direct link to Startup" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="soulsync-not-active">&quot;SoulSync is installed but is not this server&#x27;s player storage&quot;<a href="#soulsync-not-active" class="hash-link" aria-label="Direct link to &quot;SoulSync is installed but is not this server&#x27;s player storage&quot;" title="Direct link to &quot;SoulSync is installed but is not this server&#x27;s player storage&quot;" translate="no">​</a></h3>
+<p>The server&#x27;s <code>config.json</code> still names another player storage, usually Hytale&#x27;s own disk storage.
+SoulSync is loaded, but it is not saving or sharing these players. Set the <code>PlayerStorage</code> section
+to <code>&quot;Type&quot;: &quot;SoulSync&quot;</code> and restart. See
+<a class="" href="/docs/getting-started/installation/#4-switch-hytales-player-storage-to-soulsync">Install SoulSync</a>.
+<code>/soulsync status</code> shows the state in its <code>Player storage:</code> line.</p>
+<p>This warning is expected in two cases:</p>
+<ul>
+<li class="">during <a class="" href="/docs/getting-started/installation/">installation</a>, until section 4.</li>
+<li class="">on the source server while you prepare the <a class="" href="/docs/guides/initial-import/">initial import</a>. That server keeps
+Hytale&#x27;s storage until the import is done.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-server-stops-with-soulsync-configuration-invalid">The server stops with &quot;SoulSync configuration invalid&quot;<a href="#the-server-stops-with-soulsync-configuration-invalid" class="hash-link" aria-label="Direct link to The server stops with &quot;SoulSync configuration invalid&quot;" title="Direct link to The server stops with &quot;SoulSync configuration invalid&quot;" translate="no">​</a></h3>
+<p>The log line lists every problem as <code>&lt;setting&gt; (…): &lt;detail&gt;</code>, separated by <code>; </code>, for example:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">SoulSync configuration invalid: backends.postgres.type (unknown-backend-type, error, blocking): the backend type is not registered on this server (registered types: in-memory, jdbc, mongodb, sqlite, yaml)</span><br></div></code></pre></div></div>
+<p>Some problems are found by the startup checks of the database or the local store. When SoulSync
+has an action to give for them, it adds <code> - next: &lt;what to do&gt;</code>.</p>
+<p>A database that cannot be reached or refuses the login at startup appears in the same list, under
+<code>storage.backend</code>. Fix the named setting in <code>mods/HiWire_SoulSync/soulsync.yml</code> or <code>backends.yml</code>
+and start again. <code>/soulsync check</code> on a running server shows the same list.</p>
+<p><strong>Things to watch</strong></p>
+<ul>
+<li class="">
+<p>After this line, Hytale logs a stack trace with this text and shuts down:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">Failed to start Hytale:Universe … SoulSync failed to start: invalid configuration</span><br></div></code></pre></div></div>
+<p>That is expected and repeats the refusal. The <code>SoulSync configuration invalid</code> line above it is
+the one to read.</p>
+</li>
+<li class="">
+<p>An item marked <code>preflight-not_attempted</code> was not checked. When it says <code>see storage.backend</code>, it
+follows from that problem. Fix <code>storage.backend</code> first, start again and read the new list.</p>
+</li>
+<li class="">
+<p>One of these items sums up the <code>storage.local.*</code> items before it:
+<code>storage.local (…): the local store could not be fully verified</code> or
+<code>… is not usable as configured</code>.</p>
+</li>
+<li class="">
+<p>A misspelled or unknown key also stops the start (<code>unknown-key</code>). So a typo cannot silently fall
+back to a default.</p>
+</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="server-id-required">&quot;server.id … required&quot;<a href="#server-id-required" class="hash-link" aria-label="Direct link to &quot;server.id … required&quot;" title="Direct link to &quot;server.id … required&quot;" translate="no">​</a></h3>
+<p>The startup refusal contains this item:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">server.id (required-for-server-group …): the selected storage can be shared by a server group, so server.id is required</span><br></div></code></pre></div></div>
+<p>It means the server uses a shared database but has no server ID. Set <code>id</code> under <code>server:</code> in
+<code>mods/HiWire_SoulSync/soulsync.yml</code>, or pass <code>-Dsoulsync.serverId=&lt;id&gt;</code> when the server starts.
+See <a class="" href="/docs/getting-started/installation/#3-name-the-server-and-select-the-storage">Install SoulSync</a>.
+Use a unique ID that never changes.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="data-format">&quot;The player data in … has data format …&quot;<a href="#data-format" class="hash-link" aria-label="Direct link to &quot;The player data in … has data format …&quot;" title="Direct link to &quot;The player data in … has data format …&quot;" translate="no">​</a></h3>
+<p>SoulSync stores a data format number with the player data. A release that cannot use the stored
+data does not start. It stops before it changes anything. The startup refusal then contains one of
+the texts below. Its rule is <code>data-format-newer</code>, <code>data-format-older</code>, or
+<code>data-format-missing</code>/<code>data-format-corrupt</code>.</p>
+<ul>
+<li class="">
+<p><strong>The data needs a newer SoulSync.</strong> The text is:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">… has data format 2, which needs a newer SoulSync; this is SoulSync 1.0.0 (data format 1). Update SoulSync here to the release the other servers of the server group run.</span><br></div></code></pre></div></div>
+<p>This server was not updated with the others. Stop it, put the same SoulSync jar in its <code>mods/</code>
+as on the other servers and start it again. Nothing was written, so no player data needs repair.</p>
+</li>
+<li class="">
+<p><strong>The data is older than this release.</strong> The text is:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">… has data format 1, older than this release&#x27;s 2; upgrade it with soulsync-tool as the update notes say before using this release.</span><br></div></code></pre></div></div>
+<p>The new release was started before the data was upgraded. Keep every server stopped and follow
+the release notes of the new version.</p>
+</li>
+<li class="">
+<p><strong>The data has no valid data format.</strong> The text is <code>… has no valid data format (missing)</code>, or
+the same with <code>(corrupt)</code>. Either the stored data was not written by SoulSync 1.0 or later, or
+the record holding the number is damaged. Keep the servers stopped, leave the database as it is
+and <a href="#asking-for-help" class="">ask for help</a>.</p>
+</li>
+</ul>
+<p><code>soulsync-tool</code> also stops on the same data, with the same text. Its text ends in:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">Use the soulsync-tool of the release the servers of the server group run.</span><br></div></code></pre></div></div>
+<p>Use the tool from the same download as the servers. <code>soulsync-tool inspect</code> still prints the
+stored number on its <code>Data format:</code> line.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="stored-split-policy-differs">&quot;the stored split policy differs from document.serverLocal&quot;<a href="#stored-split-policy-differs" class="hash-link" aria-label="Direct link to &quot;the stored split policy differs from document.serverLocal&quot;" title="Direct link to &quot;the stored split policy differs from document.serverLocal&quot;" translate="no">​</a></h3>
+<p>The <code>document.serverLocal</code> list is the split: it says which fields stay on each server. This
+server&#x27;s list does not match the list stored with the data. The refusal says
+<code>set document.serverLocal back to the stored list</code>. Set the list to the one printed as <code>stored=[…]</code>
+and restart.</p>
+<p><strong>Things to watch</strong></p>
+<ul>
+<li class="">The order of entries does not matter. The fields do.</li>
+<li class="">If you <a class="" href="/docs/guides/changing-the-split/">changed the split</a> on purpose, every server in the server group
+needs the new list. The server may then stop with
+<a href="#host-binding-different-split" class=""><code>the durable host binding records a different split policy</code></a>
+instead. In that case it was probably left out of the split change.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="host-binding-different-split">&quot;the durable host binding records a different split policy than document.serverLocal&quot;<a href="#host-binding-different-split" class="hash-link" aria-label="Direct link to &quot;the durable host binding records a different split policy than document.serverLocal&quot;" title="Direct link to &quot;the durable host binding records a different split policy than document.serverLocal&quot;" translate="no">​</a></h3>
+<p>In the <code>SoulSync configuration invalid</code> line it reads:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">storage.local.binding (preflight-error, error, blocking): the durable host binding records a different split policy than document.serverLocal - next: set document.serverLocal to the list this server&#x27;s local store was set up with; if this server then refuses the other list too, it was most likely left out of a split change: …</span><br></div></code></pre></div></div>
+<p>The &quot;durable host binding&quot; is the record of the server&#x27;s local store in <code>local-storage.json</code>. It
+also records which split the server&#x27;s local data (positions, worlds) is kept for. The split is the
+<code>document.serverLocal</code> list. This refusal means that the recorded list differs from the one in the
+server&#x27;s <code>soulsync.yml</code>. What to do depends on the lines next to it:</p>
+<ul>
+<li class=""><strong>Together with <code>the stored split policy differs from document.serverLocal</code>:</strong> only this server&#x27;s
+list is wrong. Set it to the <code>stored=[…]</code> list, as in the section above, and both lines go
+away.</li>
+<li class=""><strong>Alone, after a <a class="" href="/docs/guides/changing-the-split/">split change</a>:</strong> this server was most likely not named
+in the change, so its local data was not converted. With the old list, it shows
+<code>the stored split policy differs …</code> together with
+<a href="#host-binding-other-split-change" class=""><code>… records another split change than the player data</code></a>. With
+the new list, it shows only this line. Neither list
+lets it start. Keep it stopped and stop every server in the server group. Then
+<a class="" href="/docs/guides/changing-the-split/#undo-the-conversion">undo the conversion</a> and run it again with every
+server.</li>
+<li class=""><strong>Alone, and every server was named in the change:</strong> the database and this server&#x27;s
+<code>mods/HiWire_SoulSync/</code> come from different points in time. This happens, for example, when one
+of them was restored from a backup taken before the change. Restore both from the same
+<a class="" href="/docs/reference/snapshots-and-backups/#back-up-the-complete-setup">complete backup</a>, or
+<a href="#asking-for-help" class="">ask for help</a>.</li>
+</ul>
+<p>Do not edit <code>local-storage.json</code> to get past the refusal.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="host-binding-other-split-change">&quot;the durable host binding records another split change than the player data&quot;<a href="#host-binding-other-split-change" class="hash-link" aria-label="Direct link to &quot;the durable host binding records another split change than the player data&quot;" title="Direct link to &quot;the durable host binding records another split change than the player data&quot;" translate="no">​</a></h3>
+<p>In the <code>SoulSync configuration invalid</code> line it reads:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">storage.local.binding (preflight-error, error, blocking): the durable host binding records another split change than the player data - next: this server was most likely left out of a split change: keep every server stopped; …</span><br></div></code></pre></div></div>
+<p>The &quot;durable host binding&quot; is the record of the server&#x27;s local store in <code>local-storage.json</code>. A
+<a class="" href="/docs/guides/changing-the-split/">split change</a> is a change of the <code>document.serverLocal</code> list, which says
+which fields stay on each server. Each split change is recorded in that record of every server it
+converted, and with the stored data. Here the two name different changes.</p>
+<p>Most often, the server was not named in a split change. Its local data (positions by default) is
+from before that change and does not match the stored data. If the server&#x27;s <code>document.serverLocal</code>
+still has the old list, the same line also lists <code>the stored split policy differs from document.serverLocal</code>. What you can do depends on the case:</p>
+<ol>
+<li class="">Keep every server in the server group stopped.</li>
+<li class="">If a split change stopped partway through, restore the pre-split <code>--backup</code> archive with
+<code>soulsync-tool import</code> as in <a class="" href="/docs/guides/changing-the-split/#undo-the-conversion">Undo the conversion</a>.</li>
+<li class="">If this server missed a completed split change and you still have the verified <code>--backup</code>
+archive, restore it with <code>soulsync-tool import</code> and re-run <code>split</code> with every server included.</li>
+<li class="">Otherwise, add the server again as a new server with a new server ID, as described in
+<a class="" href="/docs/guides/server-changes/#rename-a-server">Rename a server</a>. Players keep their shared data
+(inventory, stats and mod data). Their local data on this server starts over.</li>
+</ol>
+<p>The <a class="" href="/docs/reference/offline-tool/">offline tool</a> refuses such a server too:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">refused: &lt;dir&gt;: its local-storage.json records another split change (…) than the player data (…)</span><br></div></code></pre></div></div>
+<p>If every server was named in every split change, the cause is a different one. The database and
+this server&#x27;s <code>mods/HiWire_SoulSync/</code> come from different points in time. This happens, for
+example, when one of them was restored from a backup. Restore both from the same
+<a class="" href="/docs/reference/snapshots-and-backups/#back-up-the-complete-setup">complete backup</a>, or
+<a href="#asking-for-help" class="">ask for help</a>.</p>
+<p>Do not edit <code>local-storage.json</code> to get past the refusal.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-durable-host-binding-belongs-to-a-different-server-or--selects-a-different-local-store">&quot;the durable host binding belongs to a different server&quot; or &quot;… selects a different local store&quot;<a href="#the-durable-host-binding-belongs-to-a-different-server-or--selects-a-different-local-store" class="hash-link" aria-label="Direct link to &quot;the durable host binding belongs to a different server&quot; or &quot;… selects a different local store&quot;" title="Direct link to &quot;the durable host binding belongs to a different server&quot; or &quot;… selects a different local store&quot;" translate="no">​</a></h3>
+<p>The &quot;durable host binding&quot; is the record of the server&#x27;s local store in <code>local-storage.json</code>.
+The server&#x27;s ID or its <code>document.localStorage</code> setting no longer matches that record. Either the
+setting was changed after the server&#x27;s first start, or a move of the server&#x27;s local data recorded
+a new value. Set the setting to the recorded value and the server starts normally. The refusal
+names that value:</p>
+<ul>
+<li class="">
+<p>This text means <code>server.id</code> was changed:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">belongs to a different server (recorded server.id=survival-2, configured server.id=survival-two)</span><br></div></code></pre></div></div>
+<p>Set it back to the recorded ID. If you are renaming the server and the recorded ID is <code>local</code>,
+the server started once without its settings. See &quot;Things to watch&quot; in
+<a class="" href="/docs/guides/server-changes/#rename-a-server">Rename a server</a>.</p>
+</li>
+<li class="">
+<p><code>selects a different local store</code> means <code>document.localStorage</code> was changed. The text after
+<code>next:</code> names the recorded value, for example <code>set document.localStorage back to &#x27;files&#x27;</code> or
+<code>set document.localStorage to &#x27;postgres&#x27;</code>. After a
+<a class="" href="/docs/guides/server-changes/#change-where-a-server-keeps-local-data">move of the local data</a>, the
+recorded value is where the local data was moved to. The refusal is then expected until you
+change the line. To keep local data in another place, change the line only together with such a
+move.</p>
+</li>
+</ul>
+<p>You can also read the recorded values with
+<a class="" href="/docs/reference/offline-tool/#inspect"><code>soulsync-tool inspect --server &lt;dir&gt;</code></a> on the server&#x27;s
+<code>mods/HiWire_SoulSync/</code> directory. Its <code>Server:</code> line is the recorded ID. <code>selector=</code> in the
+<code>Local binding:</code> line is the recorded <code>document.localStorage</code> value. See
+<a class="" href="/docs/guides/server-changes/#rename-a-server">Rename a server</a> and
+<a class="" href="/docs/guides/server-changes/#change-where-a-server-keeps-local-data">Change where a server keeps local data</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="no-dataset-identity-yet">&quot;the shared store records no dataset identity yet while the durable host binding exists&quot;<a href="#no-dataset-identity-yet" class="hash-link" aria-label="Direct link to &quot;the shared store records no dataset identity yet while the durable host binding exists&quot;" title="Direct link to &quot;the shared store records no dataset identity yet while the durable host binding exists&quot;" translate="no">​</a></h3>
+<p>The server stopped at startup because the database in <code>storage.backend</code> holds no SoulSync data
+yet. But the server&#x27;s <code>local-storage.json</code> records that it already used SoulSync.
+SoulSync changed nothing. Keep the server stopped and look for the cause:</p>
+<ul>
+<li class=""><strong>The address is wrong.</strong> Run
+<a class="" href="/docs/reference/offline-tool/#inspect"><code>soulsync-tool inspect --server &lt;dir&gt;</code></a> on the server&#x27;s
+<code>mods/HiWire_SoulSync/</code> directory. Compare its <code>Physical identity</code> with a server that works.
+Correct <code>jdbcUrl</code> or <code>uri</code> in <code>backends.yml</code>.</li>
+<li class=""><strong><code>storage.backend</code> names a new target database before <code>soulsync-tool import</code> finished.</strong> Complete
+the import or point the server back at the source database. See
+<a class="" href="/docs/guides/moving-between-backends/#2-copy">Move between storage backends</a>.</li>
+<li class=""><strong>A copy to a new address is missing.</strong> Copy the data first, see
+<a class="" href="/docs/guides/moving-between-backends/#same-data-at-a-new-address">Same data at a new address</a>.</li>
+</ul>
+<p>Then start the server again. If the address is right and the database lost its data, restore the
+database from your backup.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="other-local-storage-binding-refusals">Other &quot;local storage binding&quot; refusals<a href="#other-local-storage-binding-refusals" class="hash-link" aria-label="Direct link to Other &quot;local storage binding&quot; refusals" title="Direct link to Other &quot;local storage binding&quot; refusals" translate="no">​</a></h3>
+<p>SoulSync reports this text, followed by a reason:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">Local storage binding cannot be used; new joins stay refused</span><br></div></code></pre></div></div>
+<p>It means that <code>local-storage.json</code> and the server&#x27;s local data do not fit together. The local data
+is in <code>local/</code> or in the local database. This usually follows a partial restore from backup, a
+copied directory from another server, or a changed setting.</p>
+<ul>
+<li class="">Check that the server uses its own <code>mods/HiWire_SoulSync/</code> directory. Also check that it uses the
+same server ID, <code>storage.backend</code> and <code>document.serverLocal</code> as before.</li>
+<li class="">If you restored a backup, restore <code>local-storage.json</code> and the local data from the same backup.</li>
+<li class="">Do not delete or edit <code>local-storage.json</code> or files in <code>local/</code> to get past the refusal. Do not
+copy another server&#x27;s directory over this one either. If none of the above applies,
+<a href="#asking-for-help" class="">ask for help</a>.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="damaged-database-record">&quot;keep the servers stopped, leave the database as it is and ask for help&quot;<a href="#damaged-database-record" class="hash-link" aria-label="Direct link to &quot;keep the servers stopped, leave the database as it is and ask for help&quot;" title="Direct link to &quot;keep the servers stopped, leave the database as it is and ask for help&quot;" translate="no">​</a></h3>
+<p>SoulSync keeps a few records of its own in the database, next to the players. They hold the
+split, the maintenance state and the ID of your stored player data. A refusal such as one of these
+means that one of the records is missing or damaged:</p>
+<ul>
+<li class=""><code>the stored split policy is corrupt</code></li>
+<li class=""><code>the initialized dataset has no import gate record</code></li>
+<li class=""><code>the dataset has data but no coordination collection</code></li>
+</ul>
+<p>This usually happens after a partial restore or a hand edit. Changing the configuration does not
+help. Keep every server in the server group stopped and do not change anything in the database. A
+complete backup holds the database and every server&#x27;s <code>mods/HiWire_SoulSync/</code>, all from the same
+moment. If you have one, restore it as described in
+<a class="" href="/docs/reference/snapshots-and-backups/#back-up-the-complete-setup">Back up the complete setup</a>.
+Otherwise <a href="#asking-for-help" class="">ask for help</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="tables-incomplete">&quot;the migration history records no migrations although the dataset tables exist&quot;<a href="#tables-incomplete" class="hash-link" aria-label="Direct link to &quot;the migration history records no migrations although the dataset tables exist&quot;" title="Direct link to &quot;the migration history records no migrations although the dataset tables exist&quot;" translate="no">​</a></h3>
+<p>SoulSync could not verify that its tables and migration history in the database are complete.
+Another server of the server group may still be creating them. The refusal can also name one of
+these:</p>
+<ul>
+<li class=""><code>the dataset tables exist but the migration history is missing</code></li>
+<li class=""><code>SoulSync&#x27;s configuration table is missing</code></li>
+<li class=""><code>the import gate is not recorded although the dataset tables exist</code></li>
+</ul>
+<p>When these are the only startup problems, SoulSync checks again for up to 60 seconds before the
+server stops. Its log shows this line when it starts to wait:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">SoulSync&#x27;s tables in the database look incomplete. Another server may be creating them right now. Checking again for up to 60 seconds</span><br></div></code></pre></div></div>
+<p>If the tables become complete during the wait, the log then shows this line. The server goes on
+starting, and you need to do nothing:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">SoulSync&#x27;s tables in the database are complete now</span><br></div></code></pre></div></div>
+<p>To start the server:</p>
+<ol>
+<li class="">Wait until the other server has started. Its log shows
+<code>SoulSync is now the server&#x27;s player storage</code>.</li>
+<li class="">Start this server again.</li>
+<li class="">If the refusal stays, keep every server in the server group stopped. Leave the database as it
+is and <a href="#asking-for-help" class="">ask for help</a>.</li>
+</ol>
+<p><code>/soulsync check</code> reports the same finding, but it does not wait. Do not empty or restore the
+database to get past this refusal. The other server may already be using it.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="database-of-a-given-up-move">&quot;the database holds a move that was given up&quot;<a href="#database-of-a-given-up-move" class="hash-link" aria-label="Direct link to &quot;the database holds a move that was given up&quot;" title="Direct link to &quot;the database holds a move that was given up&quot;" translate="no">​</a></h3>
+<p>The server&#x27;s <code>storage.backend</code> entry points at a database left closed by an abandoned move. Point
+<code>storage.backend</code> in <code>mods/HiWire_SoulSync/soulsync.yml</code> back at the database your servers use and
+start again. To move data into a fresh database, use <code>export</code> and <code>import</code> as described in
+<a class="" href="/docs/guides/moving-between-backends/#2-copy">Move between storage backends</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="database-of-a-rolled-back-move">&quot;the database holds a move that was undone&quot;<a href="#database-of-a-rolled-back-move" class="hash-link" aria-label="Direct link to &quot;the database holds a move that was undone&quot;" title="Direct link to &quot;the database holds a move that was undone&quot;" translate="no">​</a></h3>
+<p>The server&#x27;s <code>storage.backend</code> entry points at a database closed by a rolled-back move. Point
+<code>storage.backend</code> in <code>mods/HiWire_SoulSync/soulsync.yml</code> back at your active database and start
+again.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="local-store-of-a-closed-move">&quot;the database of document.localStorage entry … holds a move&quot;<a href="#local-store-of-a-closed-move" class="hash-link" aria-label="Direct link to &quot;the database of document.localStorage entry … holds a move&quot;" title="Direct link to &quot;the database of document.localStorage entry … holds a move&quot;" translate="no">​</a></h3>
+<p>The server stops with <code>SoulSync configuration invalid</code> because <code>document.localStorage</code> names a
+database closed by an earlier move. Point <code>storage.backend</code> and <code>document.localStorage</code> at your
+active database (or <code>files</code>), or re-add the server with a fresh <code>mods/HiWire_SoulSync/</code> directory
+as described in <a class="" href="/docs/guides/server-changes/#rename-a-server">Rename a server</a>.</p>
+<p>In both cases, <code>files</code> and the database your servers use both work. The choice decides only where
+this server keeps its local data from now on, as for a new server. See
+<a class="" href="/docs/reference/configuration/#where-local-data-is-stored">Where local data is stored</a>.</p>
+<p>An item can also say:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">whether a move closed the database of document.localStorage entry &#x27;…&#x27; could not be checked without writing to it</span><br></div></code></pre></div></div>
+<p>It names a SQLite file that SoulSync could not read without changing it. Usually this is because
+files next to it that belong to it are missing. SoulSync stops instead of guessing. Keep the
+server stopped, do not change its files, and <a href="#asking-for-help" class="">ask for help</a>. <code>/soulsync check</code>
+shows the same line as unknown.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="single-server-storage-in-use">&quot;is already in use by another SoulSync server&quot;<a href="#single-server-storage-in-use" class="hash-link" aria-label="Direct link to &quot;is already in use by another SoulSync server&quot;" title="Direct link to &quot;is already in use by another SoulSync server&quot;" translate="no">​</a></h3>
+<p>Use the <code>yaml</code> and <code>sqlite</code> backends on one server only. While a server runs, SoulSync holds a lock
+file next to the data. For YAML it is <code>.soulsync.lock</code> in the <code>storageDir</code>. For SQLite it is
+<code>&lt;dbPath&gt;.soulsync.lock</code>. A second server pointed at the same files does not start. Give each
+server its own <code>storageDir</code> or <code>dbPath</code>, or use a server-group backend such as PostgreSQL to share
+players. If no other server is running, check for a leftover server process.</p>
+<p><strong>Things to watch</strong></p>
+<ul>
+<li class="">Do not delete the lock file while a server runs.</li>
+<li class="">On a network file system the lock may not work, so never rely on it to share files.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="data-directory-in-use">&quot;another process uses this data directory&quot;<a href="#data-directory-in-use" class="hash-link" aria-label="Direct link to &quot;another process uses this data directory&quot;" title="Direct link to &quot;another process uses this data directory&quot;" translate="no">​</a></h3>
+<p>The server stops at startup. Its log shows <code>SoulSync configuration invalid</code> with
+<code>data-directory-in-use</code> and this text:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">another process uses this data directory (a running server or soulsync-tool); stop it first</span><br></div></code></pre></div></div>
+<p>Another process holds the lock file <code>soulsync-runtime.lock</code> in <code>mods/HiWire_SoulSync/</code>. It is one of these:</p>
+<ul>
+<li class="">a second server that was started with the same <code>mods/HiWire_SoulSync/</code> directory</li>
+<li class="">a <a class="" href="/docs/reference/offline-tool/"><code>soulsync-tool</code></a> command that changes this server&#x27;s data</li>
+</ul>
+<p>Nothing is wrong with your configuration. Stop the second server, or wait until the tool command
+has ended. Then start this server again. Give each server its own directory.</p>
+<p>The line can also say that the lock file cannot be locked:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">the lock file …/soulsync-runtime.lock cannot be locked: no permission to open it; make sure the server&#x27;s user can write it and the file system supports file locks</span><br></div></code></pre></div></div>
+<p>The server&#x27;s user cannot open the file. Usually another user created it, for example when you ran
+<code>soulsync-tool</code> as <code>root</code>. Stop the server, give the file to the server&#x27;s user, and start the
+server again. Run the tool as the server&#x27;s user from then on. A file system without file locks,
+for example some network shares, is not supported.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="directory-in-use">&quot;is in use by a running server or another soulsync-tool&quot;<a href="#directory-in-use" class="hash-link" aria-label="Direct link to &quot;is in use by a running server or another soulsync-tool&quot;" title="Direct link to &quot;is in use by a running server or another soulsync-tool&quot;" translate="no">​</a></h3>
+<p>A <code>soulsync-tool</code> command stops before it reads anything of a server, with this line:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">refused: &lt;directory&gt; is in use by a running server or another soulsync-tool; stop it and run the same command again</span><br></div></code></pre></div></div>
+<p>The server of that directory still runs, or another tool command works on it. Stop the server, or
+wait until the other command has ended. Then run the same command again. If neither runs, look for
+a leftover <code>java</code> process or a server container that is still up.</p>
+<p><strong>Things to watch</strong></p>
+<ul>
+<li class="">With Docker, run the tool in a container on the same Docker engine as the servers. Docker
+Desktop on Windows and macOS shares files between the host and its containers in a way that file
+locks may not cross.</li>
+<li class="">When the line says <code>cannot be locked</code>, the tool could not open or lock the file
+<code>soulsync-runtime.lock</code>. It then cannot see whether the server runs, so it does not change that
+server&#x27;s data. Run the tool as the server&#x27;s user. A file system without file locks, for example
+some network shares, is not supported.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="database-not-reachable">The server does not start: &quot;database not reachable&quot; or &quot;the database refused the login&quot;<a href="#database-not-reachable" class="hash-link" aria-label="Direct link to The server does not start: &quot;database not reachable&quot; or &quot;the database refused the login&quot;" title="Direct link to The server does not start: &quot;database not reachable&quot; or &quot;the database refused the login&quot;" translate="no">​</a></h3>
+<p>The startup refusal and <code>/soulsync check</code> name the storage backend (<code>storage.backend</code>) and what
+went wrong:</p>
+<ul>
+<li class=""><code>database not reachable (&lt;host&gt;/&lt;database&gt;)</code>: the connection check failed for a reason other
+than the two below. Check that the database runs and that no firewall is in the way. Check that
+<code>jdbcUrl</code> or <code>uri</code> is written correctly, with the right host and port. A database that is still
+starting can also cause it. In that case, start the game server again once the database is up.</li>
+<li class=""><code>the database refused the login (user name or password)</code>: the database answered but rejected the
+credentials in <code>backends.yml</code>. Check <code>username</code> and <code>password</code>, or the credentials in the
+MongoDB <code>uri</code>. Also check that the user is allowed to connect from this host. If you changed the
+password on purpose, see
+<a class="" href="/docs/reference/configuration/#change-the-database-password">Change the database password</a>.</li>
+<li class=""><code>the database does not exist</code>: create it. See
+<a class="" href="/docs/reference/configuration/#database-requirements">Database requirements</a>.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="database-did-not-answer">The server does not start: &quot;did not answer within …&quot;<a href="#database-did-not-answer" class="hash-link" aria-label="Direct link to The server does not start: &quot;did not answer within …&quot;" title="Direct link to The server does not start: &quot;did not answer within …&quot;" translate="no">​</a></h3>
+<p>SoulSync waited for the database at startup and got no answer in time. The refusal names what it
+waited for, how long, and the address from <code>backends.yml</code>, without the password:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">storage.backend (preflight-error, error, blocking): MongoDB did not answer as replica set rs0 within 2.5 s (db.example.net:27017/soulsync) - next: check the address, …</span><br></div></code></pre></div></div>
+<p>For PostgreSQL, MySQL and MariaDB the line says <code>the database did not answer within …</code>. For
+MongoDB it says <code>MongoDB did not answer within …</code>. When the <code>uri</code> names a replica set, it says
+<code>MongoDB did not answer as replica set &lt;name&gt; within …</code>. No answer at all usually means one of
+these:</p>
+<ul>
+<li class="">
+<p>The database is not running or has not finished starting. A database started together with the
+game server can need longer than the game server. Start the game server again once the database
+is up.</p>
+</li>
+<li class="">
+<p>The host or port in <code>jdbcUrl</code> or <code>uri</code> is not where the database listens, seen from the game
+server. In Docker, the port published on the host and the port inside the container network can
+differ.</p>
+</li>
+<li class="">
+<p>A firewall drops the connection between the game server and the database.</p>
+</li>
+<li class="">
+<p>For a MongoDB <code>uri</code> with <code>replicaSet=&lt;name&gt;</code>, one of these:</p>
+<ul>
+<li class="">MongoDB does not run as that replica set. It must be started with <code>--replSet &lt;name&gt;</code> or
+<code>replSetName</code> in <code>mongod.conf</code>, and <code>rs.initiate</code> must have run once.</li>
+<li class="">The game server cannot reach the host names given to <code>rs.initiate</code>, such as <code>localhost</code> or a
+container name.</li>
+</ul>
+<p>Both are explained in <a class="" href="/docs/reference/configuration/#mongodb-replica-set">A replica set for MongoDB</a>.
+That section also shows <code>directConnection=true</code> for a replica set with one member.</p>
+</li>
+</ul>
+<p>When the startup check itself ran out of time, the line starts like this:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">storage.backend (preflight-undetermined, …): no answer from the &lt;type&gt; backend within …</span><br></div></code></pre></div></div>
+<p>The same causes apply.</p>
+<p>PostgreSQL, MySQL or MariaDB can also refuse the connection outright. That is reported as
+<code>database not reachable</code> instead (<a href="#database-not-reachable" class="">above</a>). For MongoDB, a refused
+connection also shows as <code>did not answer within …</code>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="failed-to-start-storage">The server stops with &quot;SoulSync failed to start its storage&quot;<a href="#failed-to-start-storage" class="hash-link" aria-label="Direct link to The server stops with &quot;SoulSync failed to start its storage&quot;" title="Direct link to The server stops with &quot;SoulSync failed to start its storage&quot;" translate="no">​</a></h3>
+<p>SoulSync could not finish starting, so it stops the server. The log shows this line:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">SoulSync failed to start its storage (&lt;exception class&gt;)</span><br></div></code></pre></div></div>
+<p>The line leaves out the exception&#x27;s message, because it could contain a password. To find the
+cause:</p>
+<ol>
+<li class="">Read the lines just before it. The database driver or storage layer may have logged the reason
+there.</li>
+<li class="">Check the entry that <code>storage.backend</code> names in <code>backends.yml</code>: its address, path and login.</li>
+<li class="">If the cause stays unclear, <a href="#asking-for-help" class="">ask for help</a> and send the log from the start
+command to this line.</li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="mongodb-refuses-startup">MongoDB refuses startup: &quot;a standalone mongod is not a supported topology&quot;<a href="#mongodb-refuses-startup" class="hash-link" aria-label="Direct link to MongoDB refuses startup: &quot;a standalone mongod is not a supported topology&quot;" title="Direct link to MongoDB refuses startup: &quot;a standalone mongod is not a supported topology&quot;" translate="no">​</a></h3>
+<p>SoulSync needs MongoDB transactions, which a standalone <code>mongod</code> does not offer. Run MongoDB as a
+replica set or a sharded cluster. A replica set with a single member is fine. Then add
+<code>replicaSet=&lt;name&gt;</code> to the URI.</p>
+<p>Sometimes the game servers reach a replica set of one member under another address than the one
+MongoDB knows itself by. This is usual in Docker. For such a replica set, add
+<code>directConnection=true</code> instead. See
+<a class="" href="/docs/reference/configuration/#mongodb-replica-set">A replica set for MongoDB</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="skipping-pack">&quot;Skipping pack at HiWire_SoulSync: missing or invalid manifest.json&quot;<a href="#skipping-pack" class="hash-link" aria-label="Direct link to &quot;Skipping pack at HiWire_SoulSync: missing or invalid manifest.json&quot;" title="Direct link to &quot;Skipping pack at HiWire_SoulSync: missing or invalid manifest.json&quot;" translate="no">​</a></h3>
+<p>This warning at every start is harmless. Hytale looks for asset packs in every directory under
+<code>mods/</code>. <code>mods/HiWire_SoulSync/</code> is SoulSync&#x27;s settings and data directory, not a pack. Nothing
+needs to change.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="duplicate-plugin">Duplicate plugin at startup: &quot;Tried to load duplicate plugin: HiWire<!-- -->:SoulSync<!-- -->&quot;<a href="#duplicate-plugin" class="hash-link" aria-label="Direct link to duplicate-plugin" title="Direct link to duplicate-plugin" translate="no">​</a></h3>
+<p>Two SoulSync jars are in <code>mods/</code>, for example an old and a new version. Hytale stops the server
+right after this line, so no player can join until you fix it. Keep exactly one SoulSync jar (the
+<code>-all.jar</code>) in <code>mods/</code> and start again.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="joining">Joining<a href="#joining" class="hash-link" aria-label="Direct link to Joining" title="Direct link to Joining" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="hytale-version-incompatible">&quot;This server&#x27;s Hytale version is incompatible with SoulSync&quot;<a href="#hytale-version-incompatible" class="hash-link" aria-label="Direct link to &quot;This server&#x27;s Hytale version is incompatible with SoulSync&quot;" title="Direct link to &quot;This server&#x27;s Hytale version is incompatible with SoulSync&quot;" translate="no">​</a></h3>
+<p>SoulSync detected at startup that this Hytale version does not provide a login or storage
+interface it needs, or failed the player-data serialization check. To protect your player data,
+SoulSync refuses to start its storage and refuses every join.</p>
+<p>At startup, the server log writes a <code>SEVERE</code> line:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">SoulSync refuses to start storage and refuses every join on Hytale …: … Update SoulSync for this Hytale version</span><br></div></code></pre></div></div>
+<p><code>/soulsync status</code> shows <code>Hytale version: Hytale … - incompatible, joins refused: …</code>. The log
+names what failed. Update SoulSync for this Hytale version, or run the Hytale version your
+SoulSync release supports. See <a class="" href="/docs/reference/consistency/#hytale-version-checks">Hytale compatibility</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="maintenance-message">Players see a maintenance message<a href="#maintenance-message" class="hash-link" aria-label="Direct link to Players see a maintenance message" title="Direct link to Players see a maintenance message" translate="no">​</a></h3>
+<p>An initial import is running or did not finish. Run <code>soulsync import status</code> in the console. See
+<a class="" href="/docs/guides/import-recovery/">When an import stops</a>.</p>
+<p>After a completed import, other servers may take a moment to notice that maintenance ended. If a
+server stays closed, check its connection to the database and its log. For the source server of
+an import from default Hytale storage, see the next entry.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="not-ready-for-players">&quot;This server is not ready for players yet&quot;<a href="#not-ready-for-players" class="hash-link" aria-label="Direct link to &quot;This server is not ready for players yet&quot;" title="Direct link to &quot;This server is not ready for players yet&quot;" translate="no">​</a></h3>
+<p>The import&#x27;s source server imported from default Hytale storage and still runs with it. After the
+import it disconnects everyone and lets no one in. The reason is that its own player storage is not
+SoulSync yet. <code>/soulsync status</code> gives the reason as:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">SoulSync is not this server&#x27;s player storage yet; it has to be restarted with PlayerStorage.Type=SoulSync.</span><br></div></code></pre></div></div>
+<p>Set <code>PlayerStorage</code> to <code>SoulSync</code> in its <code>config.json</code> and restart it. See
+<a class="" href="/docs/guides/initial-import/">Import existing players</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-inventory-arrives-but-the-player-spawns-fresh">The inventory arrives, but the player spawns fresh<a href="#the-inventory-arrives-but-the-player-spawns-fresh" class="hash-link" aria-label="Direct link to The inventory arrives, but the player spawns fresh" title="Direct link to The inventory arrives, but the player spawns fresh" translate="no">​</a></h3>
+<p>This is expected when the player has no local data on this server yet, for example because they
+have never been here. Position is local to each server by default. See
+<a class="" href="/docs/getting-started/shared-and-local-data/">Shared and local data</a>.</p>
+<p>If players should have had a position from before SoulSync, see
+<a class="" href="/docs/guides/import-recovery/#fill-in-missing-positions">Fill in missing positions</a>. It helps only players
+who have not joined this server since it started with SoulSync.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="storage-unavailable">&quot;Storage is unavailable. Please try again later.&quot;<a href="#storage-unavailable" class="hash-link" aria-label="Direct link to &quot;Storage is unavailable. Please try again later.&quot;" title="Direct link to &quot;Storage is unavailable. Please try again later.&quot;" translate="no">​</a></h3>
+<p>The server let no one in. Start with the reason in the <code>Admission:</code> line of <code>/soulsync status</code>.</p>
+<ul>
+<li class="">
+<p><strong>The database does not answer</strong> (the most common case): the server cannot confirm that it can
+use the stored player data. Status also shows <code>Task gate-poll: failed</code>. The log has these
+lines:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">New joins are refused. SoulSync cannot reach the player database…</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">Storage task failing task=gate-poll</span><br></div></code></pre></div></div>
+<p>Check the database and the network to it. Players already online keep playing for a while. See
+<a class="" href="/docs/reference/consistency/#a-database-outage-and-recovery">A database outage and recovery</a>.
+Joins work again by themselves once the database answers, with a <code>Storage task recovered</code> line
+in the log. Each refused join has a <code>Join refused</code> line with the player&#x27;s UUID (<code>player.id=</code>)
+and the reference the player was shown (<code>reference=</code>). Search for either.</p>
+<p>In the first seconds of an outage, the server has not noticed it yet. A join then waits at
+loading until the server stops waiting for its read of the database. The join is then refused
+with this message.</p>
+</li>
+<li class="">
+<p><strong>Maintenance with the offline tool has not finished</strong>: the reason starts with <code>SoulSync maintenance:</code>. It names the change, for example a restore of an import backup. See
+<a href="#tool-maintenance" class="">Maintenance left by soulsync-tool</a>.</p>
+</li>
+<li class="">
+<p>Anything else: the log line with the player&#x27;s reference names it. If it does not help,
+<a href="#asking-for-help" class="">ask for help</a>.</p>
+</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="tool-maintenance">Maintenance left by soulsync-tool<a href="#tool-maintenance" class="hash-link" aria-label="Direct link to Maintenance left by soulsync-tool" title="Direct link to Maintenance left by soulsync-tool" translate="no">​</a></h3>
+<p>A change made with the <a class="" href="/docs/reference/offline-tool/">offline tool</a> was stopped before it
+finished, for example by a crash, a lost connection or a killed tool. A server was started
+meanwhile. The player data stays under maintenance, so the server lets no one in. Players see
+<code>Storage is unavailable. Please try again later.</code></p>
+<p><code>SoulSync is admitting joins</code> does not appear. Instead the server log has this warning:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">New joins are refused. SoulSync maintenance: …</span><br></div></code></pre></div></div>
+<p>It gives the same reason as the <code>Admission:</code> line of <code>/soulsync status</code>. That reason names the
+change. In the server console, <code>soulsync import status</code> shows it like this, followed by details
+and the same instruction:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">Maintenance by soulsync-tool: &lt;kind&gt;, phase &lt;phase&gt;, run &lt;id&gt;</span><br></div></code></pre></div></div>
+<table><thead><tr><th><code>Admission:</code> reason after <code>SoulSync maintenance:</code></th><th><code>soulsync import status</code> shows</th><th>What to do</th></tr></thead><tbody><tr><td><code>the restore of an import backup made with soulsync-tool has not finished</code></td><td><code>restore_backup, phase …, restoring backup &lt;name&gt;, undo copy &lt;name&gt;</code></td><td>Stop every server and run the same <code>import-backup restore</code> command again, with the same <code>--backup</code>. With phase <code>validating</code> or <code>backed_up</code>, you can abort it with <code>import-backup abort</code> instead. See <a class="" href="/docs/reference/snapshots-and-backups/#restore-an-import-backup">Restore an initial-import backup</a>.</td></tr><tr><td><code>the deletion of an import backup made with soulsync-tool has not finished</code></td><td><code>delete_backup, phase writing, deleting backup &lt;name&gt;</code></td><td>Stop every server and run the same <code>import-backup delete</code> command again, with the same <code>--backup</code>. See <a class="" href="/docs/reference/snapshots-and-backups/#delete-an-import-backup">Delete an import backup</a>.</td></tr><tr><td><code>an offline import or move made with soulsync-tool has not finished</code></td><td><code>migration, phase …</code></td><td>Keep every server stopped. Clear the incomplete target database and destination directories, then re-run <code>soulsync-tool import</code>. See <a class="" href="/docs/guides/moving-between-backends/">Move between storage backends</a>.</td></tr><tr><td><code>the player data of this database was moved to another database</code></td><td><code>migration, phase moved, …</code></td><td>The move is complete. Point <code>storage.backend</code> at the new database.</td></tr><tr><td><code>this database holds a move that was undone</code></td><td><code>migration, phase rolled_back, …</code></td><td>See <a href="#database-of-a-rolled-back-move" class="">&quot;the database holds a move that was undone&quot;</a>.</td></tr><tr><td><code>this database holds a move that was given up</code></td><td><code>migration, phase abandoned, …</code></td><td>See <a href="#database-of-a-given-up-move" class="">&quot;the database holds a move that was given up&quot;</a>.</td></tr><tr><td><code>a split change made with soulsync-tool split has not finished</code></td><td><code>conversion, phase …</code></td><td>Keep every server stopped. Restore the verified <code>--backup</code> archive into a clean target with <code>soulsync-tool import</code>. See <a class="" href="/docs/guides/changing-the-split/#undo-the-conversion">Undo the conversion</a>.</td></tr></tbody></table>
+<p><code>soulsync-tool inspect</code> shows the same kind and phase in its <code>Gate</code> line. Start the servers again
+once the tool reports that the player data is open.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="a-join-waits-for-another-server">A join waits for another server, or fails with &quot;still in use on …&quot;<a href="#a-join-waits-for-another-server" class="hash-link" aria-label="Direct link to A join waits for another server, or fails with &quot;still in use on …&quot;" title="Direct link to A join waits for another server, or fails with &quot;still in use on …&quot;" translate="no">​</a></h3>
+<p>Another server still holds the player. It is writing their final save, or it has not noticed yet
+that the player&#x27;s connection is gone. Usually this ends by itself after a short time. If it keeps
+happening, check:</p>
+<ul>
+<li class="">that every server in the server group has a different server ID.</li>
+<li class="">that all servers in the server group can reach the database.</li>
+<li class="">that <code>mesh.announceJoins</code> and the join-message transport (database or Redis) are the same on all
+servers. The old server needs this to learn that the player joined elsewhere. See
+<a class="" href="/docs/reference/configuration/#join-messages-and-redis">Join notifications and Redis</a>.</li>
+<li class="">with Redis as the transport: that Redis is reachable from every server. While Redis is down, the
+old server never learns of the join. The refusal is then the same as with announcements off, see
+the next point. <code>/soulsync status</code> then shows <code>Task join-transport: failed</code>. Each join logs
+<code>Could not announce the join to the mesh</code>.</li>
+<li class="">that <code>mesh.announceJoins</code> is <code>true</code>. With <code>false</code> on every server, this refusal is expected while
+the player is still connected to the old server. That can be a second game client, or a dead
+connection the old server has not noticed. Nothing tells the old server to let go of the player.
+So the join works only once the player has left the old server. Set <code>mesh.announceJoins</code> to
+<code>true</code> on every server in the server group.</li>
+</ul>
+<p>Each such refusal also logs a warning <code>Player load failed</code> with <code>failure.class=other</code> and
+<code>failure.detail=lock-held</code>. It appears next to the <code>Join refused … message=LockTimeout</code> line, with
+the same reference. It is part of the same refusal and needs nothing of its own.</p>
+<p>After a server crash, its players are free again once its hold expires (<code>session.expirationSeconds</code>,
+35 seconds by default). Do not edit data in the database to force a join.
+<a class="" href="/docs/reference/consistency/#what-players-notice">Consistency</a> summarises what players notice in
+each case, with the default timings.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="previous-login-still-processed">&quot;Your previous login is still being processed&quot;<a href="#previous-login-still-processed" class="hash-link" aria-label="Direct link to &quot;Your previous login is still being processed&quot;" title="Direct link to &quot;Your previous login is still being processed&quot;" translate="no">​</a></h3>
+<p>A login for this player is still in progress on this server. The new attempt was refused so that it
+cannot interfere. Wait a moment and reconnect.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="a-player-cannot-join-local-player-data-is-unreadable">A player cannot join: local player data is unreadable<a href="#a-player-cannot-join-local-player-data-is-unreadable" class="hash-link" aria-label="Direct link to A player cannot join: local player data is unreadable" title="Direct link to A player cannot join: local player data is unreadable" translate="no">​</a></h3>
+<p>The player sees <code>Your player data could not be loaded (CORRUPT_DATA)</code> with a reference. Despite
+the wording, this concerns only the local data on this server, such as the position. It does not
+concern the inventory, and the player can still join the other servers.</p>
+<p>The log has an error <code>Player load failed</code> with <code>failure.class=corrupt-data</code>. What else it shows
+depends on where the server keeps local data:</p>
+<ul>
+<li class="">
+<p><strong>In files (the default):</strong> this line follows the error:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">Local player data for &lt;uuid&gt; is unreadable and was left untouched</span><br></div></code></pre></div></div>
+<p>The line names the player&#x27;s <code>&lt;uuid&gt;.json</code> and <code>&lt;uuid&gt;.json.bak</code> in <code>mods/HiWire_SoulSync/local/</code>.
+It also gives the state of each file, for example <code>unparsable</code>, <code>empty</code> or <code>absent</code>.
+<code>/soulsync player &lt;uuid&gt;</code> shows the same states in its <code>Local files:</code> line.</p>
+</li>
+<li class="">
+<p><strong>In a database:</strong> this line follows the error:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">Local player data for &lt;uuid&gt; in this server&#x27;s local database store is unreadable and was left untouched</span><br></div></code></pre></div></div>
+<p><code>/soulsync player &lt;uuid&gt;</code> shows <code>corrupt</code> in its <code>Local record</code> line.</p>
+</li>
+</ul>
+<p>The error can also carry a stack trace. It names only the type of the failure, never your data.</p>
+<p>No usable copy is left, so SoulSync refuses the join instead of overwriting the data. Do not
+delete, move or edit it yourself. The player&#x27;s old position on this server cannot come back.
+SoulSync cannot read it from the damaged data.</p>
+<p>To let the player start fresh on this server, run this in the server&#x27;s console while the player
+is not on this server:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">/soulsync reset-local &lt;uuid&gt; --confirm</span><br></div></code></pre></div></div>
+<p>The command keeps a copy of everything it takes away:</p>
+<ul>
+<li class="">With files, it moves both files aside as <code>&lt;uuid&gt;.json.corrupt-&lt;timestamp&gt;</code> and
+<code>&lt;uuid&gt;.json.bak.corrupt-&lt;timestamp&gt;</code>.</li>
+<li class="">With a database, it first saves the stored record to <code>mods/HiWire_SoulSync/local-quarantine/</code>.
+Then it removes the record from the database.</li>
+</ul>
+<p>At the next join the player starts at this server&#x27;s spawn. Their shared data (inventory, stats and
+mod data) and their data on the other servers stay as they are. See
+<a class="" href="/docs/reference/commands/#reset-local"><code>/soulsync reset-local</code></a> for its other answers.</p>
+<p>If only the main file was damaged, the player joins normally. See
+<a href="#recovered-local-player-file" class="">the next section</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="recovered-local-player-file">&quot;Recovered the local player file from its backup&quot;<a href="#recovered-local-player-file" class="hash-link" aria-label="Direct link to &quot;Recovered the local player file from its backup&quot;" title="Direct link to &quot;Recovered the local player file from its backup&quot;" translate="no">​</a></h3>
+<p>The log shows a warning like this when a player joins:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">Recovered the local player file from its backup … file.state=unparsable backup=…/local/&lt;uuid&gt;.json.bak quarantine=…/local/&lt;uuid&gt;.json.corrupt-&lt;timestamp&gt;</span><br></div></code></pre></div></div>
+<p>The player&#x27;s local data file on this server was damaged or missing. This file is in
+<code>mods/HiWire_SoulSync/local/</code> and holds local data such as their position. Its <code>.bak</code> copy was
+intact. SoulSync used the copy, so the player joined normally. <code>file.state</code> says what was wrong
+with the file, for example <code>unparsable</code> or <code>empty</code>. A damaged file was kept as
+<code>&lt;uuid&gt;.json.corrupt-&lt;timestamp&gt;</code>, which <code>quarantine=</code> names.</p>
+<p>The <code>.bak</code> copy is the save before the damaged one. So the player is back at the position of
+that earlier save. What changed on this server since then, such as their position, is lost.</p>
+<p>Nothing else is needed. You can delete the <code>.corrupt-&lt;timestamp&gt;</code> file once you no longer want it
+as a record. If this happens often, check the server&#x27;s disk.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="local-data-not-ready">&quot;Your local player data is not ready&quot;<a href="#local-data-not-ready" class="hash-link" aria-label="Direct link to &quot;Your local player data is not ready&quot;" title="Direct link to &quot;Your local player data is not ready&quot;" translate="no">​</a></h3>
+<p>This happens only with <code>document.localReads: strict</code>. The player&#x27;s position on this server is
+still being written, or writing it failed. See
+<a class="" href="/docs/reference/configuration/#where-local-data-is-stored"><code>document.localReads</code></a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="license">License<a href="#license" class="hash-link" aria-label="Direct link to License" title="Direct link to License" translate="no">​</a></h2>
+<p>A license problem only stops new joins:</p>
+<ul>
+<li class="">Players who are online stay until they leave.</li>
+<li class="">Every save works.</li>
+<li class="">The server keeps running.</li>
+<li class="">Your player data is never changed.</li>
+</ul>
+<p>How licenses and demos work is explained in <a class="" href="/docs/getting-started/license/">Your license</a>.</p>
+<p>The server writes one line starting with <code>SoulSync license:</code> at every start and whenever the
+state changes. <code>/soulsync license</code> shows it with the details. The entries below quote the start
+of each line.</p>
+<p>While the license refuses new joins, the <code>Admission:</code> line of <code>/soulsync status</code> says:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">refused (the SoulSync license does not admit new joins (…); see /soulsync license)</span><br></div></code></pre></div></div>
+<p>A start then logs this line instead of <code>SoulSync is admitting joins</code>:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">SoulSync storage is ready, but every join is refused: the SoulSync license …</span><br></div></code></pre></div></div>
+<p>After you changed something, for example placed a <code>license.key</code>, the server notices within about a
+minute. <code>/soulsync license reload</code> makes it look at once. A new jar needs a restart.</p>
+<p>On a server whose player storage is not SoulSync yet, the license stops no join. See
+<a class="" href="/docs/getting-started/license/#before-soulsync-storage">Your license</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="license-not-active">&quot;This server&#x27;s SoulSync license is not active&quot;<a href="#license-not-active" class="hash-link" aria-label="Direct link to &quot;This server&#x27;s SoulSync license is not active&quot;" title="Direct link to &quot;This server&#x27;s SoulSync license is not active&quot;" translate="no">​</a></h3>
+<p>Players see this when they try to join and the license does not let them. The server log has a
+<code>SoulSync license:</code> line that names the reason. Find it among the entries below, or run
+<code>/soulsync license</code> in the console.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="trial-ended-message">&quot;This server&#x27;s SoulSync trial has ended&quot;<a href="#trial-ended-message" class="hash-link" aria-label="Direct link to &quot;This server&#x27;s SoulSync trial has ended&quot;" title="Direct link to &quot;This server&#x27;s SoulSync trial has ended&quot;" translate="no">​</a></h3>
+<p>Players see this when they try to join after a demo ended. See
+<a href="#license-trial-ended" class=""><code>SoulSync license: trial ended</code></a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="license-active">&quot;SoulSync license: active&quot;<a href="#license-active" class="hash-link" aria-label="Direct link to &quot;SoulSync license: active&quot;" title="Direct link to &quot;SoulSync license: active&quot;" translate="no">​</a></h3>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">SoulSync license: active (purchase 123456, license 0198b3f2)</span><br></div></code></pre></div></div>
+<p>Nothing is wrong. The license is in order and players can join. <code>purchase</code> is your BuiltByBit
+buyer ID, and <code>license</code> is the start of the license ID. A license that carries an end date adds
+<code>, valid until &lt;date&gt;</code>. After that date the line becomes
+<a href="#license-expired" class=""><code>SoulSync license: expired</code></a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="license-trial">&quot;SoulSync license: trial&quot;<a href="#license-trial" class="hash-link" aria-label="Direct link to &quot;SoulSync license: trial&quot;" title="Direct link to &quot;SoulSync license: trial&quot;" translate="no">​</a></h3>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">SoulSync license: trial, for Alex, 7 days left (ends 2026-10-07 08:12 UTC)</span><br></div></code></pre></div></div>
+<p>Nothing is wrong. The server runs with a demo, a time-limited license from HiWire. The line names
+who the demo was given to and when it ends. Players can join until then, and SoulSync works
+without any limit. See <a class="" href="/docs/getting-started/license/#demo">A demo</a>.</p>
+<p>If you expected <code>active</code> here, the server does not use the license from your purchase. Install the
+jar from your BuiltByBit download and restart the server.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="license-trial-warning">&quot;SoulSync license: trial ends within&quot;<a href="#license-trial-warning" class="hash-link" aria-label="Direct link to &quot;SoulSync license: trial ends within&quot;" title="Direct link to &quot;SoulSync license: trial ends within&quot;" translate="no">​</a></h3>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">SoulSync license: trial ends within 3 days (2026-10-07 08:12 UTC); then new joins are refused, players who are online stay and every save works</span><br></div></code></pre></div></div>
+<p>The demo ends soon. The log says so once 3 days before the end and once 1 day before it
+(<code>within 1 day</code>), and again after a restart. Players can still join until the date shown. To
+continue after it, install the jar from your purchase. See
+<a class="" href="/docs/getting-started/license/#demo-ends">When a demo ends</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="license-trial-ended">&quot;SoulSync license: trial ended&quot;<a href="#license-trial-ended" class="hash-link" aria-label="Direct link to &quot;SoulSync license: trial ended&quot;" title="Direct link to &quot;SoulSync license: trial ended&quot;" translate="no">​</a></h3>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">SoulSync license: trial ended on 2026-10-07 08:12 UTC: players cannot join. Players who are online stay, every save works and soulsync-tool can still move the data out; install the jar from your purchase to continue (reference …)</span><br></div></code></pre></div></div>
+<p>The demo is over. New joins are refused. Players who are online stay until they leave, and every
+save still works. A demo is never extended. To continue, install the jar from your purchase
+download on every server and restart them. Your players keep everything. If you decide against
+SoulSync, the <a class="" href="/docs/reference/offline-tool/">offline tool</a> still works without a license.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="license-expired">&quot;SoulSync license: expired&quot;<a href="#license-expired" class="hash-link" aria-label="Direct link to &quot;SoulSync license: expired&quot;" title="Direct link to &quot;SoulSync license: expired&quot;" translate="no">​</a></h3>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">SoulSync license: expired on 2026-10-14 08:12 UTC: players cannot join; download SoulSync again from your purchase page or ask for help (reference …)</span><br></div></code></pre></div></div>
+<p>The license carries an end date and it has passed. New joins are refused. Download SoulSync again
+from your BuiltByBit purchase page and install that jar on every server, or
+<a href="#asking-for-help" class="">ask for help</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="license-invalid">&quot;SoulSync license: invalid&quot;<a href="#license-invalid" class="hash-link" aria-label="Direct link to &quot;SoulSync license: invalid&quot;" title="Direct link to &quot;SoulSync license: invalid&quot;" translate="no">​</a></h3>
+<p>No license on this server can be used. New joins are refused. The line goes on with the reason:</p>
+<table><thead><tr><th>The line continues with</th><th>What it means and what to do</th></tr></thead><tbody><tr><td><code>the license text is damaged (a typo or a cut-off copy): copy it into license/license.key again, or download SoulSync again from your purchase page</code></td><td>The license text was changed or cut off, usually when copying. If you placed a <code>license.key</code>, copy the whole license text into it again, as one line, and run <code>/soulsync license reload</code>. Otherwise download SoulSync again and replace the jar.</td></tr><tr><td><code>the license text is not a SoulSync license: download SoulSync again from your purchase page</code></td><td><code>license.key</code> holds something other than a license text, or the server cannot read the file. Check its file permissions. A license text starts with <code>SOUL-</code>. If you placed no <code>license.key</code>, download SoulSync again and replace the jar.</td></tr><tr><td><code>the license is not genuine</code></td><td>The license was altered or does not come from HiWire. Download SoulSync again from your purchase page and replace the jar.</td></tr><tr><td><code>the license was issued for another build of SoulSync</code></td><td>The license does not belong to this SoulSync jar. Use the license together with the jar it came with, or download SoulSync again from your purchase page.</td></tr><tr><td><code>the license uses a newer format: update SoulSync</code></td><td>The license comes from a newer SoulSync release. Update SoulSync on every server.</td></tr></tbody></table>
+<p>A damaged <code>license/license.key</code> is only reported like this when the jar carries no usable license
+either.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="license-missing">&quot;SoulSync license: missing&quot;<a href="#license-missing" class="hash-link" aria-label="Direct link to &quot;SoulSync license: missing&quot;" title="Direct link to &quot;SoulSync license: missing&quot;" translate="no">​</a></h3>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">SoulSync license: missing: no license found: this jar carries no license. Download SoulSync again from your purchase page; if the new download has none either, ask for help (reference …)</span><br></div></code></pre></div></div>
+<p>The jar carries no license and there is no <code>license/license.key</code>. New joins are refused. Download
+SoulSync again from your BuiltByBit purchase page and install that jar. If the new download shows
+the same line, <a href="#asking-for-help" class="">ask for help</a>. If you were given a demo as a license text, place
+it as described under <a class="" href="/docs/getting-started/license/#demo">A demo</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="license-check-failed">&quot;SoulSync license: check failed&quot;<a href="#license-check-failed" class="hash-link" aria-label="Direct link to &quot;SoulSync license: check failed&quot;" title="Direct link to &quot;SoulSync license: check failed&quot;" translate="no">​</a></h3>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">SoulSync license: check failed: the license check failed (reference …)</span><br></div></code></pre></div></div>
+<p>SoulSync could not check the license, so it refuses new joins to be safe. <code>/soulsync license</code> can
+answer <code>the license check failed</code> too. Usually the SoulSync jar is damaged or was changed.
+Download SoulSync again and replace the jar on this server. If the line stays,
+<a href="#asking-for-help" class="">ask for help</a> with the reference.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="saving">Saving<a href="#saving" class="hash-link" aria-label="Direct link to Saving" title="Direct link to Saving" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="player-autosave-failed-with-queue-full-executor-rejected-or-storage-error">&quot;Player autosave failed&quot; with <code>queue full</code>, <code>executor rejected</code> or <code>storage error</code><a href="#player-autosave-failed-with-queue-full-executor-rejected-or-storage-error" class="hash-link" aria-label="Direct link to player-autosave-failed-with-queue-full-executor-rejected-or-storage-error" title="Direct link to player-autosave-failed-with-queue-full-executor-rejected-or-storage-error" translate="no">​</a></h3>
+<p>The database or the disk could not keep up. A failed autosave costs nothing if a later save
+succeeds, because the next autosave carries the newer state. Check the database and its load
+first. See <a class="" href="/docs/reference/configuration/#storage-threads-and-queues">Storage threads and queues</a>.</p>
+<p><code>session changed</code> is harmless. It means a save from before the player rejoined was dropped.</p>
+<p>With <code>failure.class=connectivity</code> the database could not be reached. The warning then carries a
+Java stack trace. That is expected during a database outage and is not a fault of its own. Keep
+it in the log you share when you <a href="#asking-for-help" class="">ask for help</a>. The save is kept as a rescue
+copy (<a href="#rescue-capture-retained" class="">below</a>). The next autosave after the database is back stores the
+player&#x27;s current state. See
+<a class="" href="/docs/reference/consistency/#a-database-outage-and-recovery">A database outage and recovery</a> for
+every line an outage leaves in the log.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="player-required-failed">&quot;Player required failed&quot;<a href="#player-required-failed" class="hash-link" aria-label="Direct link to &quot;Player required failed&quot;" title="Direct link to &quot;Player required failed&quot;" translate="no">​</a></h3>
+<p>This is the save when a player leaves or the server stops, the final save. SoulSync has already
+tried it up to three times when this line appears. The field <code>attempts</code> shows how often. SoulSync
+keeps a copy of the failed save (<a href="#rescue-capture-retained" class="">below</a>). Once the database answers, it
+makes that copy the player&#x27;s latest save if no server has taken the player since. Look for
+<code>Recovered the player&#x27;s data from a rescue capture</code>. If instead
+<code>Rescue capture kept for a manual restore</code> follows, check the player&#x27;s data
+(<a href="#kept-for-a-manual-restore" class="">below</a>). See
+<a class="" href="/docs/reference/consistency/#when-a-final-save-fails">When a final save fails</a>.</p>
+<p>Until that save has gone through, this server still holds the player. It lets go of the player at
+the latest after <code>session.disconnectGraceSeconds</code> (30 seconds). If the database cannot be reached,
+it lets go once its hold expires (<code>session.expirationSeconds</code>, 35 seconds). Meanwhile, a join on
+another server waits up to <code>session.acquireTimeoutSeconds</code> (40 seconds). It usually gets in once
+the old server has let go.</p>
+<p>This line with <code>failure.class=ownership-lost</code> right after an <a class="" href="/docs/guides/initial-import/">initial import</a>
+started is expected. The player was still online when the import took their data over. See
+<a class="" href="/docs/guides/initial-import/#2-start-the-import">Start the import</a>.</p>
+<p>It is also expected during a database outage when it has <code>failure.class=ownership-lost</code> and
+<code>failure.certainty=not-dispatched</code>, and comes right after <code>Session lost</code> for the same player. The
+final save was refused and kept as a rescue copy (<code>cause=disconnect</code>). See
+<a class="" href="/docs/reference/consistency/#a-database-outage-and-recovery">A database outage and recovery</a>.</p>
+<p>After a database outage, some of these lines can follow a player who left or was disconnected:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">No successful final save before disconnect grace expired, releasing ownership</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">Releasing player session failed; the hold on the player ends when it expires</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">Session lost … session.cause=lease-elapsed</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">Session lease elapsed; further saves require a fresh load</span><br></div></code></pre></div></div>
+<p>They only record that the server let go of the player, or that its hold on them ran out before the
+database came back. They are expected. This includes <code>Session lost</code>, although it is an error
+(<code>SEVERE</code>). These lines disconnect nobody and do not affect the player&#x27;s latest saved data. They
+need nothing from you. What matters is the failed final save. SoulSync tries to keep it as a
+rescue copy, so look for <code>Rescue capture retained</code> (<a href="#rescue-capture-retained" class="">below</a>). Once the
+database answers, SoulSync makes that copy the latest save if no server has taken the player
+since. The log then says <code>Recovered the player&#x27;s data from a rescue capture</code>.</p>
+<p>One case is not expected: <code>Releasing player session failed</code> as an error (<code>SEVERE</code>), without the
+text after it. Report it together with the log. See <a href="#asking-for-help" class="">Asking for help</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="shutdown-reports-outcome-unknown">Shutdown reports &quot;outcome unknown&quot;<a href="#shutdown-reports-outcome-unknown" class="hash-link" aria-label="Direct link to Shutdown reports &quot;outcome unknown&quot;" title="Direct link to Shutdown reports &quot;outcome unknown&quot;" translate="no">​</a></h3>
+<p>A server stop waits up to <code>storage.executor.shutdownSeconds</code> (30 seconds) for running saves. Saves
+still running then may or may not have reached the database. The log names the players. Check
+their data once the database is fine again. If your database is often slow when servers stop,
+raise the wait.</p>
+<p>A server that stops while the database cannot be reached can also log these two warnings:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">Session releases still running when the wait ended sessions=1</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">Close still running when the shutdown wait ended resource=storage backend</span><br></div></code></pre></div></div>
+<p>They are expected during an outage, and neither one loses data:</p>
+<ul>
+<li class="">The first means that the server could not tell the database that it no longer holds those
+players. The hold runs out by itself at the latest <code>session.expirationSeconds</code> (35 seconds) after
+the server last renewed it. Then another server can take the players.</li>
+<li class="">The second means that the connection to the database was still closing when the server stopped.</li>
+</ul>
+<p>The lines before them say, for each player, whether the final save got through or was kept as a
+copy under <code>rescue/</code>. See <a href="#rescue-capture-retained" class="">&quot;Rescue capture retained&quot;</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="rescue-capture-retained">&quot;Rescue capture retained&quot;<a href="#rescue-capture-retained" class="hash-link" aria-label="Direct link to &quot;Rescue capture retained&quot;" title="Direct link to &quot;Rescue capture retained&quot;" translate="no">​</a></h3>
+<p>When a save fails, SoulSync tries to keep what it tried to save as a file under
+<code>mods/HiWire_SoulSync/rescue/&lt;player&gt;/</code>. Once the database answers again, SoulSync offers the file
+for the player&#x27;s history. <code>Rescue capture uploaded</code> means it was added. A copy of a final save that
+cannot become the latest save is added too. For it, the log says
+<code>Rescue capture kept for a manual restore</code> instead. The file is then normally
+removed. If the removal fails, a warning says so. The uploaded copies appear in
+<code>/soulsync history</code> marked <code>rescue — never current</code>.</p>
+<p>A copy of a failed final save can become the player&#x27;s latest save instead. The final save is the
+save when a player leaves or the server stops. SoulSync does this only when no server has taken the
+player since. The log then says <code>Recovered the player&#x27;s data from a rescue capture</code>, and the
+history shows a <code>RECOVERED</code> save above the rescue snapshot. See
+<a class="" href="/docs/reference/consistency/#when-a-final-save-fails">When a final save fails</a>. Copies of other
+saves never replace the player&#x27;s data by themselves.</p>
+<p>Both lines say why the save failed, for example:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">snapshot.id=0192… operation=autosave cause=autosave outcome=unknown failure.class=connectivity</span><br></div></code></pre></div></div>
+<ul>
+<li class=""><code>cause</code> is the save that failed: <code>autosave</code>, <code>disconnect</code> for the save when a player leaves, or
+<code>manual</code> for another save Hytale asked for.</li>
+<li class=""><code>operation=update</code> marks a plugin&#x27;s change to an offline player.</li>
+<li class=""><code>outcome</code> and <code>failure.class</code> are explained in <a href="#reading-log-lines" class="">Reading SoulSync&#x27;s log lines</a>.</li>
+</ul>
+<p>To learn why a rescue snapshot in <code>/soulsync history</code> exists, search the logs for its ID.</p>
+<p>A file without a suffix is still waiting. It waits for the database, for its next upload attempt,
+or for the player to exist in the database. A file with a suffix will not be uploaded. See the
+table below.</p>
+<p>With <code>rescue.upload.intervalSeconds: 0</code> nothing is uploaded, so every file without a suffix stays
+on this server.</p>
+<p>SoulSync keeps only the newest copies of a player&#x27;s failed saves on disk, three by default
+(<code>rescue.files.shared.maxPerPlayer</code> in
+<a class="" href="/docs/reference/configuration/#failed-save-rescue">Failed-save rescue</a>). When a fourth one comes,
+it deletes the oldest and logs:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">Rotated an older rescue capture file=mods/HiWire_SoulSync/rescue/&lt;player&gt;/…json</span><br></div></code></pre></div></div>
+<p>This is normal during a longer outage with players online, because each of their autosaves fails.
+The deleted copy is gone for good. The newest copies hold the more recent state.</p>
+<p>If the player stayed online, there is nothing else to do. A following autosave stores their
+current state. If the player left or the server stopped before the database came back, look for
+<code>Recovered the player&#x27;s data from a rescue capture</code> for that player. If it is there, their shared
+data is back. Their local data is back too if <code>Wrote the player&#x27;s local data back from a rescue capture</code> follows. If <code>Rescue capture kept for a manual restore</code> comes instead, the copy may hold
+changes no save kept. See
+<a class="" href="/docs/reference/snapshots-and-backups/#rescue-holds-the-latest-data">When a rescue snapshot holds the latest data</a>
+before you restore anything.</p>
+<p>Some files stay behind with a suffix:</p>
+<table><thead><tr><th>Suffix</th><th>Meaning</th><th>What to do</th></tr></thead><tbody><tr><td><code>.superseded</code></td><td>The data was replaced (import, split change) after the save failed, so the copy no longer fits. The log shows <code>Rescue capture predates the current dataset and will not be uploaded</code>.</td><td>Keep it as a record or delete it.</td></tr><tr><td><code>.preimport</code></td><td>SoulSync cannot tell which data the copy belongs to, so it is not uploaded. The log shows <code>Rescue capture carries no dataset generation; it is kept as evidence and not uploaded</code>. This is expected after an import that started with players online. Their final saves failed, and the import replaced the data they belonged to.</td><td>Keep it as a record or delete it.</td></tr><tr><td><code>.conflict</code></td><td>A different save with the same ID is already stored. This should not happen.</td><td>Keep it and <a href="#asking-for-help" class="">report it</a>.</td></tr></tbody></table>
+<p><code>Rescue capture not retained</code> means the copy could not be kept. The disk is full, or the limit
+<code>rescue.files.shared.maxTotalMegabytes</code> is reached. SoulSync never deletes other players&#x27; waiting
+copies to make room. Free space in <code>rescue/</code> like this:</p>
+<ul>
+<li class="">Files with the suffix <code>.superseded</code> or <code>.preimport</code> are safe to delete.</li>
+<li class="">Leave the files under <code>rescue/&lt;player&gt;/local/</code> in place. They have limits of their own
+(<code>rescue.files.local.*</code>), and SoulSync removes the oldest ones by itself. Some of them still wait
+to put a player&#x27;s local data, such as the position, back.</li>
+<li class="">Keep files without a suffix. They are still waiting and can hold changes no save kept.</li>
+<li class="">Keep <code>.conflict</code> files and <a href="#asking-for-help" class="">report them</a>.</li>
+</ul>
+<p>If that is not enough, free space elsewhere on the disk or raise the limit.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="session-lost">&quot;This server no longer owns your player data. Please reconnect.&quot;<a href="#session-lost" class="hash-link" aria-label="Direct link to &quot;This server no longer owns your player data. Please reconnect.&quot;" title="Direct link to &quot;This server no longer owns your player data. Please reconnect.&quot;" translate="no">​</a></h3>
+<p>A player was disconnected with this message because this server lost its hold on them. The hold is
+the record in the database that lets exactly one server save a player at a time. Without it, this
+server cannot save them any more. The server log has an error line (<code>SEVERE</code>) <code>Session lost</code>. It
+has the same reference as the player&#x27;s message, and a <code>session.cause</code> field:</p>
+<ul>
+<li class=""><code>lease-elapsed</code>: the server could not reach the database for longer than its hold lasts
+(<code>session.expirationSeconds</code>, 35 seconds by default). Look for the database outage before it,
+for example <code>Storage task failing</code>. Players whose hold had not run out stayed online.</li>
+<li class=""><code>renewal-refused</code> or <code>not-owned</code>: the database answered that this server no longer holds the
+player. Usually the hold had run out and another server took the player over.</li>
+<li class=""><code>revision-conflict</code>: something else saved the player&#x27;s data in between.</li>
+</ul>
+<p>The player can reconnect as soon as the database answers. They get their latest successful save.
+What they did after it is in a copy of the failed save, if SoulSync could keep one. See
+<a href="#rescue-capture-retained" class="">Rescue capture retained</a>. Such a copy appears in <code>/soulsync history</code>
+marked <code>rescue — never current</code>. If the player comes back before any other server has taken them,
+SoulSync makes the copy their latest save first. The log then says
+<code>Recovered the player&#x27;s data from a rescue capture</code>. Otherwise read
+<a class="" href="/docs/reference/snapshots-and-backups/#rescue-holds-the-latest-data">When a rescue snapshot holds the latest data</a>
+before you restore anything. If this happens often, look at the database&#x27;s availability and the
+network to it. See
+<a class="" href="/docs/reference/consistency/#a-database-outage-and-recovery">A database outage and recovery</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="kept-for-a-manual-restore">&quot;Rescue capture kept for a manual restore&quot;<a href="#kept-for-a-manual-restore" class="hash-link" aria-label="Direct link to &quot;Rescue capture kept for a manual restore&quot;" title="Direct link to &quot;Rescue capture kept for a manual restore&quot;" translate="no">​</a></h3>
+<p>SoulSync did not make a kept copy the player&#x27;s current data, because that could undo something
+newer. The copy stays available. A copy of shared data is in <code>/soulsync history</code> as a <code>RESCUE</code>
+snapshot. A copy of local data stays as a file under
+<code>mods/HiWire_SoulSync/rescue/&lt;player&gt;/local/</code>, and its line starts with <code>Local</code>. The line ends
+with the reason.</p>
+<p>The <code>Rescue capture retained</code> and <code>Local rescue capture retained</code> lines carry the same decision in
+their <code>autoRecovery</code> field. <code>on</code> means SoulSync may still apply the copy by itself. Any other value
+is one of these reasons:</p>
+<table><thead><tr><th>Reason</th><th>Meaning</th></tr></thead><tbody><tr><td><code>acquired-since</code></td><td>A server took hold of the player after the save failed. This is usually a join on another server, or on this one.</td></tr><tr><td><code>not-supported</code></td><td>The storage cannot make a copy the latest save. SoulSync added the copy to the history, and keeps its local data here for you.</td></tr><tr><td><code>head-moved</code></td><td>The player&#x27;s latest save changed after the save failed, for example by a restore or a plugin&#x27;s change.</td></tr><tr><td><code>held-by-other</code></td><td>Another server holds the player right now.</td></tr><tr><td><code>local-used-since</code></td><td>This server read or wrote the player&#x27;s local data after the copy was kept.</td></tr><tr><td><code>operator-change</code></td><td>An administrator or <code>soulsync-tool</code> changed this server&#x27;s local data, for example with <code>/soulsync reset-local</code>.</td></tr><tr><td><code>store-changed</code></td><td>This server keeps its local data in a different place than when the copy was kept.</td></tr><tr><td><code>not-final-save</code></td><td>The copy is of an autosave, a later save or a plugin&#x27;s change. Only a final save can be applied by itself.</td></tr><tr><td><code>startup-ambiguous</code></td><td>At startup, the server found more than one such copy for the player and could not tell which one is newest.</td></tr></tbody></table>
+<p>For shared data, read
+<a class="" href="/docs/reference/snapshots-and-backups/#rescue-holds-the-latest-data">When a rescue snapshot holds the latest data</a>
+before you restore anything. For local data, the player&#x27;s next successful save writes their
+position again. SoulSync keeps at most <code>rescue.files.local.maxPerPlayer</code> such files for each player
+and removes the oldest ones by itself.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="local-rescue-capture-retained">&quot;Local rescue capture retained&quot;<a href="#local-rescue-capture-retained" class="hash-link" aria-label="Direct link to &quot;Local rescue capture retained&quot;" title="Direct link to &quot;Local rescue capture retained&quot;" translate="no">​</a></h3>
+<p>Writing a player&#x27;s local data (position) failed after their shared data was saved. SoulSync keeps
+what it tried to write under <code>mods/HiWire_SoulSync/rescue/&lt;player&gt;/local/</code>. The player&#x27;s next
+successful save writes their position again.</p>
+<p>If the failed write followed the player&#x27;s final save, SoulSync can write it back by itself. It
+does this when the player next joins this server, or in its rescue cycle. It does this only if
+nothing on this server read or wrote that player&#x27;s local data since. The log then says
+<code>Wrote the player&#x27;s local data back from a local rescue capture</code>, and the file is removed.</p>
+<p>Other files are for your information only. SoulSync removes the oldest ones by itself, as for the
+files above. The settings for these files are in <a class="" href="/docs/reference/configuration/#failed-save-rescue">Failed-save rescue</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="import">Import<a href="#import" class="hash-link" aria-label="Direct link to Import" title="Direct link to Import" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-import-stops-while-checking-the-source-files">The import stops while checking the source files<a href="#the-import-stops-while-checking-the-source-files" class="hash-link" aria-label="Direct link to The import stops while checking the source files" title="Direct link to The import stops while checking the source files" translate="no">​</a></h3>
+<p>The log names each invalid file and the reason. The command&#x27;s reply lists up to 20 of them. If
+there are more, it also gives their number and says that the log lists every one. Source files must be Hytale player files named
+<code>&lt;uuid&gt;.json</code>, at most 16 MiB, and not links. Keep a copy of the file. Then repair it, or take the
+player&#x27;s file from a backup, and run <code>soulsync import start</code> again.</p>
+<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>Removing a file removes that player</div><div class="admonitionContent_BuS1"><p>The import replaces the shared data of every player. If a player&#x27;s file is not in the source
+directory, that player is removed from the database. This removes their shared data (inventory,
+stats and mod data) and their snapshot history. Remove a file only if that player&#x27;s data should
+go. The preview line of <code>soulsync import start</code> without <code>--confirm</code> helps here. When
+<code>destination players</code> is higher than <code>files</code>, some players in the database have no source file.
+There are at least as many of them as the difference.</p></div></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-import-stopped-halfway">The import stopped halfway<a href="#the-import-stopped-halfway" class="hash-link" aria-label="Direct link to The import stopped halfway" title="Direct link to The import stopped halfway" translate="no">​</a></h3>
+<p>Keep players out and follow <a class="" href="/docs/guides/import-recovery/">When an import stops</a>. Prefer starting it again
+on the source server. Remember that <code>abort</code> does not restore the backup.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="asking-for-help">Asking for help<a href="#asking-for-help" class="hash-link" aria-label="Direct link to Asking for help" title="Direct link to Asking for help" translate="no">​</a></h2>
+<p>Ask in the help channel of the <a href="https://discord.gg/qEgZJcVTC2" target="_blank" rel="noopener noreferrer" class="">HiWire Studio Discord</a>. Collect this
+before you ask, and remove passwords from everything:</p>
+<ul>
+<li class="">SoulSync and Hytale versions. The first line of <code>/soulsync status</code> shows SoulSync&#x27;s version. Its
+<code>Hytale version</code> line shows Hytale&#x27;s.</li>
+<li class="">which backend you use (PostgreSQL, MySQL, MariaDB, MongoDB, SQLite, files) and how many servers.</li>
+<li class=""><code>soulsync.yml</code> and <code>backends.yml</code> of the affected server, <strong>without passwords</strong>. Copy both files
+somewhere else and blank the passwords in the copies. The server still needs them in its own
+files. Passwords are not only in <code>password:</code> lines. Also blank them out where they are part of an address:<!-- -->
+<ul>
+<li class="">the MongoDB <code>uri</code> (<code>mongodb://user:password@…</code>)</li>
+<li class="">a <code>jdbcUrl</code> with <code>password=</code></li>
+<li class=""><code>mesh.redisUri</code> in <code>soulsync.yml</code> (<code>redis://:password@…</code>)</li>
+</ul>
+</li>
+<li class="">the output of <code>/soulsync status</code> and <code>/soulsync check</code>.</li>
+<li class="">the reference from the player&#x27;s message, if there is one.</li>
+<li class="">the log from a little before the problem until a little after it. Hytale starts a new file in
+the server&#x27;s <code>logs/</code> directory at every start. Its name shows when that start was. Send the file
+of the start during which the problem happened.</li>
+<li class="">for an import: the import ID, the phase and the backup name from <code>soulsync import status</code>.</li>
+<li class="">for a license question: the output of <code>/soulsync license</code>. It shows your BuiltByBit buyer ID
+and user name.</li>
+<li class="">for a server that does not start, where <code>/soulsync status</code> and <code>/soulsync check</code> cannot run:<!-- -->
+<ul>
+<li class="">the server&#x27;s log from the start command to where it stops, with the whole
+<code>SoulSync configuration invalid</code> line or other refusal. This is the newest file in the
+server&#x27;s <code>logs/</code> directory, unless the server was started again since.</li>
+<li class="">the output of <a class="" href="/docs/reference/offline-tool/#inspect"><code>soulsync-tool inspect</code></a> with the
+<code>--server</code> directory of every server in the server group. For a server that has never started
+with SoulSync, <code>inspect</code> shows the configured database and split and whether the database
+answers.</li>
+</ul>
+</li>
+<li class="">for a problem with the <a class="" href="/docs/reference/offline-tool/">offline tool</a>, for example <code>export</code>,
+<code>import</code>, <code>split</code>, or <code>import-backup</code>:<!-- -->
+<ul>
+<li class="">the exact command line you ran.</li>
+<li class="">its complete output.</li>
+<li class="">its <a class="" href="/docs/reference/offline-tool/#exit-codes">exit code</a>.</li>
+<li class="">the output of <code>soulsync-tool inspect</code> with every server&#x27;s directory.</li>
+</ul>
+</li>
+<li class="">if asked for a detailed log:<!-- -->
+<ul>
+<li class="">set <a class="" href="/docs/reference/configuration/#backend-split-and-logging"><code>logging.level: DEBUG</code></a> in
+<code>soulsync.yml</code> and restart, or start the server with <code>-Dsoulsync.log.level=DEBUG</code>.</li>
+<li class="">send the log of the next time the problem happens, if waiting for it is safe.</li>
+<li class="">do not repeat an import, a move, a split change or a restore only to produce a log.</li>
+<li class="">set the level back afterwards, because <code>DEBUG</code> writes many lines.</li>
+</ul>
+</li>
+</ul>
+<p>Treat the help channel as public. Server logs hold your players&#x27; names, UUIDs and IP addresses.
+Before you post a log, replace the IP addresses, for example with <code>x.x.x.x</code>. If you do not want to
+post a file in the channel, ask there for a private way to send it.</p>
+<p>SoulSync prints no passwords in <code>/soulsync status</code>, <code>/soulsync check</code>, the offline tool&#x27;s output or
+its own log lines. The log also holds lines of Hytale and of other plugins. Check those for
+passwords yourself.</p>
+<p>Do not send the archive directory, database backups or player files. Player files are Hytale&#x27;s
+<code>universe/players/</code>, and SoulSync&#x27;s <code>players/</code>, <code>local/</code> and <code>rescue/</code>. They hold your players&#x27;
+data. Whoever helps you will ask for a specific part if it is needed. Never post your SoulSync jar
+or the text of a <code>license/license.key</code>, because they carry your personal license.</p>
+<p>Meanwhile, stop the affected server to keep players off it. Do not delete or edit files in
+<code>mods/HiWire_SoulSync/</code>. Leave any archive directory unchanged, and follow the command&#x27;s recovery
+instructions. These files are what is needed to find the cause.</p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/docs/guides/changing-the-split/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Change the shared/local split</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/docs/reference/configuration/"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Configuration</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#start-here" class="table-of-contents__link toc-highlight">Start here</a><ul><li><a href="#reading-log-lines" class="table-of-contents__link toc-highlight">Reading SoulSync&#39;s log lines</a></li><li><a href="#lines-to-alert-on" class="table-of-contents__link toc-highlight">Lines to watch or alert on</a></li><li><a href="#startup-lines" class="table-of-contents__link toc-highlight">Lines every start writes</a></li></ul></li><li><a href="#startup" class="table-of-contents__link toc-highlight">Startup</a><ul><li><a href="#soulsync-not-active" class="table-of-contents__link toc-highlight">&quot;SoulSync is installed but is not this server&#39;s player storage&quot;</a></li><li><a href="#the-server-stops-with-soulsync-configuration-invalid" class="table-of-contents__link toc-highlight">The server stops with &quot;SoulSync configuration invalid&quot;</a></li><li><a href="#server-id-required" class="table-of-contents__link toc-highlight">&quot;server.id … required&quot;</a></li><li><a href="#data-format" class="table-of-contents__link toc-highlight">&quot;The player data in … has data format …&quot;</a></li><li><a href="#stored-split-policy-differs" class="table-of-contents__link toc-highlight">&quot;the stored split policy differs from document.serverLocal&quot;</a></li><li><a href="#host-binding-different-split" class="table-of-contents__link toc-highlight">&quot;the durable host binding records a different split policy than document.serverLocal&quot;</a></li><li><a href="#host-binding-other-split-change" class="table-of-contents__link toc-highlight">&quot;the durable host binding records another split change than the player data&quot;</a></li><li><a href="#the-durable-host-binding-belongs-to-a-different-server-or--selects-a-different-local-store" class="table-of-contents__link toc-highlight">&quot;the durable host binding belongs to a different server&quot; or &quot;… selects a different local store&quot;</a></li><li><a href="#no-dataset-identity-yet" class="table-of-contents__link toc-highlight">&quot;the shared store records no dataset identity yet while the durable host binding exists&quot;</a></li><li><a href="#other-local-storage-binding-refusals" class="table-of-contents__link toc-highlight">Other &quot;local storage binding&quot; refusals</a></li><li><a href="#damaged-database-record" class="table-of-contents__link toc-highlight">&quot;keep the servers stopped, leave the database as it is and ask for help&quot;</a></li><li><a href="#tables-incomplete" class="table-of-contents__link toc-highlight">&quot;the migration history records no migrations although the dataset tables exist&quot;</a></li><li><a href="#database-of-a-given-up-move" class="table-of-contents__link toc-highlight">&quot;the database holds a move that was given up&quot;</a></li><li><a href="#database-of-a-rolled-back-move" class="table-of-contents__link toc-highlight">&quot;the database holds a move that was undone&quot;</a></li><li><a href="#local-store-of-a-closed-move" class="table-of-contents__link toc-highlight">&quot;the database of document.localStorage entry … holds a move&quot;</a></li><li><a href="#single-server-storage-in-use" class="table-of-contents__link toc-highlight">&quot;is already in use by another SoulSync server&quot;</a></li><li><a href="#data-directory-in-use" class="table-of-contents__link toc-highlight">&quot;another process uses this data directory&quot;</a></li><li><a href="#directory-in-use" class="table-of-contents__link toc-highlight">&quot;is in use by a running server or another soulsync-tool&quot;</a></li><li><a href="#database-not-reachable" class="table-of-contents__link toc-highlight">The server does not start: &quot;database not reachable&quot; or &quot;the database refused the login&quot;</a></li><li><a href="#database-did-not-answer" class="table-of-contents__link toc-highlight">The server does not start: &quot;did not answer within …&quot;</a></li><li><a href="#failed-to-start-storage" class="table-of-contents__link toc-highlight">The server stops with &quot;SoulSync failed to start its storage&quot;</a></li><li><a href="#mongodb-refuses-startup" class="table-of-contents__link toc-highlight">MongoDB refuses startup: &quot;a standalone mongod is not a supported topology&quot;</a></li><li><a href="#skipping-pack" class="table-of-contents__link toc-highlight">&quot;Skipping pack at HiWire_SoulSync: missing or invalid manifest.json&quot;</a></li><li><a href="#duplicate-plugin" class="table-of-contents__link toc-highlight">Duplicate plugin at startup: &quot;Tried to load duplicate plugin: HiWire&quot;</a></li></ul></li><li><a href="#joining" class="table-of-contents__link toc-highlight">Joining</a><ul><li><a href="#hytale-version-incompatible" class="table-of-contents__link toc-highlight">&quot;This server&#39;s Hytale version is incompatible with SoulSync&quot;</a></li><li><a href="#maintenance-message" class="table-of-contents__link toc-highlight">Players see a maintenance message</a></li><li><a href="#not-ready-for-players" class="table-of-contents__link toc-highlight">&quot;This server is not ready for players yet&quot;</a></li><li><a href="#the-inventory-arrives-but-the-player-spawns-fresh" class="table-of-contents__link toc-highlight">The inventory arrives, but the player spawns fresh</a></li><li><a href="#storage-unavailable" class="table-of-contents__link toc-highlight">&quot;Storage is unavailable. Please try again later.&quot;</a></li><li><a href="#tool-maintenance" class="table-of-contents__link toc-highlight">Maintenance left by soulsync-tool</a></li><li><a href="#a-join-waits-for-another-server" class="table-of-contents__link toc-highlight">A join waits for another server, or fails with &quot;still in use on …&quot;</a></li><li><a href="#previous-login-still-processed" class="table-of-contents__link toc-highlight">&quot;Your previous login is still being processed&quot;</a></li><li><a href="#a-player-cannot-join-local-player-data-is-unreadable" class="table-of-contents__link toc-highlight">A player cannot join: local player data is unreadable</a></li><li><a href="#recovered-local-player-file" class="table-of-contents__link toc-highlight">&quot;Recovered the local player file from its backup&quot;</a></li><li><a href="#local-data-not-ready" class="table-of-contents__link toc-highlight">&quot;Your local player data is not ready&quot;</a></li></ul></li><li><a href="#license" class="table-of-contents__link toc-highlight">License</a><ul><li><a href="#license-not-active" class="table-of-contents__link toc-highlight">&quot;This server&#39;s SoulSync license is not active&quot;</a></li><li><a href="#trial-ended-message" class="table-of-contents__link toc-highlight">&quot;This server&#39;s SoulSync trial has ended&quot;</a></li><li><a href="#license-active" class="table-of-contents__link toc-highlight">&quot;SoulSync license: active&quot;</a></li><li><a href="#license-trial" class="table-of-contents__link toc-highlight">&quot;SoulSync license: trial&quot;</a></li><li><a href="#license-trial-warning" class="table-of-contents__link toc-highlight">&quot;SoulSync license: trial ends within&quot;</a></li><li><a href="#license-trial-ended" class="table-of-contents__link toc-highlight">&quot;SoulSync license: trial ended&quot;</a></li><li><a href="#license-expired" class="table-of-contents__link toc-highlight">&quot;SoulSync license: expired&quot;</a></li><li><a href="#license-invalid" class="table-of-contents__link toc-highlight">&quot;SoulSync license: invalid&quot;</a></li><li><a href="#license-missing" class="table-of-contents__link toc-highlight">&quot;SoulSync license: missing&quot;</a></li><li><a href="#license-check-failed" class="table-of-contents__link toc-highlight">&quot;SoulSync license: check failed&quot;</a></li></ul></li><li><a href="#saving" class="table-of-contents__link toc-highlight">Saving</a><ul><li><a href="#player-autosave-failed-with-queue-full-executor-rejected-or-storage-error" class="table-of-contents__link toc-highlight">&quot;Player autosave failed&quot; with <code>queue full</code>, <code>executor rejected</code> or <code>storage error</code></a></li><li><a href="#player-required-failed" class="table-of-contents__link toc-highlight">&quot;Player required failed&quot;</a></li><li><a href="#shutdown-reports-outcome-unknown" class="table-of-contents__link toc-highlight">Shutdown reports &quot;outcome unknown&quot;</a></li><li><a href="#rescue-capture-retained" class="table-of-contents__link toc-highlight">&quot;Rescue capture retained&quot;</a></li><li><a href="#session-lost" class="table-of-contents__link toc-highlight">&quot;This server no longer owns your player data. Please reconnect.&quot;</a></li><li><a href="#kept-for-a-manual-restore" class="table-of-contents__link toc-highlight">&quot;Rescue capture kept for a manual restore&quot;</a></li><li><a href="#local-rescue-capture-retained" class="table-of-contents__link toc-highlight">&quot;Local rescue capture retained&quot;</a></li></ul></li><li><a href="#import" class="table-of-contents__link toc-highlight">Import</a><ul><li><a href="#the-import-stops-while-checking-the-source-files" class="table-of-contents__link toc-highlight">The import stops while checking the source files</a></li><li><a href="#the-import-stopped-halfway" class="table-of-contents__link toc-highlight">The import stopped halfway</a></li></ul></li><li><a href="#asking-for-help" class="table-of-contents__link toc-highlight">Asking for help</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Start here</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/docs/getting-started/installation/">Install SoulSync</a></li><li class="footer__item"><a class="footer__link-item" href="/docs/guides/initial-import/">Import existing players</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Operate your servers</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/docs/reference/configuration/">Configuration</a></li><li class="footer__item"><a class="footer__link-item" href="/docs/guides/troubleshooting/">Troubleshooting</a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">© 2026 HiWire. Built with Docusaurus.</div></div></div></footer></div>
+</body>
+</html>
